@@ -12,6 +12,8 @@ import {
 import {SafeAreaView} from 'react-native-safe-area-context';
 import BottomNavigation from '../components/BottomNavigation';
 import COLORS from '../theme/colors';
+import TYPOGRAPHY from '../theme/typography';
+import SPACING from '../theme/spacing';
 
 const HomeScreen = () => {
   const menuItems = [
@@ -121,17 +123,17 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    height: 145,
-    width: '100%',
-    backgroundColor: COLORS.primary,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    position: 'relative',
-    paddingTop: 20,
-    borderBottomLeftRadius: 60,
-    borderBottomRightRadius: 0,
-  },
+  height: 145,
+  width: '100%',
+  backgroundColor: COLORS.primary,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'flex-start',
+  position: 'relative',
+  paddingTop: 20,
+  borderBottomLeftRadius: 60,
+  borderBottomRightRadius: 0,
+},
 
   headerTitle: {
     color: COLORS.white,
@@ -192,13 +194,13 @@ const styles = StyleSheet.create({
     shadowOffset: {width: 0, height: 2},
   },
 
-  heading: {
-    fontSize: 21,
-    fontWeight: 'bold',
-    color: COLORS.textPrimary,
-    textAlign: 'center',
-    marginBottom: 45,
-  },
+ heading: {
+  fontSize: TYPOGRAPHY.fontSize.heading,
+  fontWeight: TYPOGRAPHY.fontWeight.bold,
+  color: COLORS.textPrimary,
+  textAlign: 'center',
+  marginBottom: SPACING.xxxl,
+},
 
   grid: {
     flexDirection: 'row',
@@ -237,10 +239,10 @@ const styles = StyleSheet.create({
     height: 31,
   },
 
-  menuTitle: {
-    color: COLORS.textPrimary,
-    fontSize: 16,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
+ menuTitle: {
+  color: COLORS.textPrimary,
+  fontSize: TYPOGRAPHY.fontSize.body,
+  fontWeight: TYPOGRAPHY.fontWeight.medium,
+  textAlign: 'center',
+},
 });

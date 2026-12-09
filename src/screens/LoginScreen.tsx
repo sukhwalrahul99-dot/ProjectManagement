@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react-native';
+
+import React, {useRef, useState} from 'react';
+import {Eye, EyeOff} from 'lucide-react-native';
 
 import {
   View,
@@ -14,24 +15,27 @@ import {
   Keyboard,
 } from 'react-native';
 
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import COLORS from '../theme/colors';
+import TYPOGRAPHY from '../theme/typography';
+import SPACING from '../theme/spacing';
 
-const LoginScreen = () => {
+type LoginScreenProps = {
+  onLoginSuccess: () => void;
+};
+
+const LoginScreen = ({onLoginSuccess}: LoginScreenProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Password input reference for keyboard navigation
-  const passwordInputRef = useRef<React.ElementRef<typeof TextInput>>(null);
+  const passwordInputRef =
+    useRef<React.ElementRef<typeof TextInput>>(null);
 
   const handleLogin = () => {
     Keyboard.dismiss();
-
-    // API integration will be added later.
-    console.log('Email:', email);
-    console.log('Login button pressed');
+    onLoginSuccess();
   };
 
   return (
@@ -39,15 +43,14 @@ const LoginScreen = () => {
       <KeyboardAvoidingView
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={0}
-      >
+        keyboardVerticalOffset={0}>
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          showsVerticalScrollIndicator={false}
-        >
+          showsVerticalScrollIndicator={false}>
+
           {/* Department Branding */}
           <View style={styles.header}>
             <View style={styles.logoContainer}>
@@ -64,18 +67,20 @@ const LoginScreen = () => {
               Management 360
             </Text>
           </View>
+
           {/* Welcome Section */}
           <View style={styles.welcomeSection}>
             <Text style={styles.welcomeTitle}>Welcome</Text>
 
             <Text style={styles.welcomeDescription}>
-              Your gateway to the business and economic world in the emirate of
-              Abu Dhabi
+              Your gateway to the business and economic world in the emirate
+              of Abu Dhabi
             </Text>
           </View>
 
           {/* Login Form */}
           <View style={styles.formContainer}>
+
             {/* Email Input */}
             <View style={styles.inputWrapper}>
               <Text style={styles.floatingLabel}>Email Id</Text>
@@ -83,7 +88,7 @@ const LoginScreen = () => {
               <TextInput
                 style={styles.input}
                 placeholder="Email Id"
-                placeholderTextColor="#777777"
+                placeholderTextColor={COLORS.textSecondary}
                 value={email}
                 onChangeText={setEmail}
                 keyboardType="email-address"
@@ -91,7 +96,9 @@ const LoginScreen = () => {
                 autoCorrect={false}
                 returnKeyType="next"
                 blurOnSubmit={false}
-                onSubmitEditing={() => passwordInputRef.current?.focus()}
+                onSubmitEditing={() =>
+                  passwordInputRef.current?.focus()
+                }
               />
             </View>
 
@@ -103,7 +110,7 @@ const LoginScreen = () => {
                 ref={passwordInputRef}
                 style={styles.passwordInput}
                 placeholder="Password"
-                placeholderTextColor="#777777"
+                placeholderTextColor={COLORS.textSecondary}
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
@@ -117,12 +124,11 @@ const LoginScreen = () => {
               <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
                 style={styles.eyeButton}
-                activeOpacity={0.7}
-              >
+                activeOpacity={0.7}>
                 {showPassword ? (
-                  <EyeOff size={23} color="#777777" />
+                  <EyeOff size={23} color={COLORS.textSecondary} />
                 ) : (
-                  <Eye size={23} color="#777777" />
+                  <Eye size={23} color={COLORS.textSecondary} />
                 )}
               </TouchableOpacity>
             </View>
@@ -131,10 +137,10 @@ const LoginScreen = () => {
             <TouchableOpacity
               style={styles.loginButton}
               onPress={handleLogin}
-              activeOpacity={0.8}
-            >
+              activeOpacity={0.8}>
               <Text style={styles.loginButtonText}>Login</Text>
             </TouchableOpacity>
+
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -158,45 +164,39 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 24,
+    paddingHorizontal: SPACING.xxl,
     paddingTop: 35,
     paddingBottom: 40,
   },
 
   // Department Branding
-header: {
-  alignItems: 'center',
-  marginBottom: 55,
-},
+  header: {
+    alignItems: 'center',
+    marginBottom: 55,
+  },
 
-logoContainer: {
-  width: '100%',
-  height: 135,
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginBottom: 10,
-},
+  logoContainer: {
+    width: '100%',
+    height: 135,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACING.sm + 2,
+  },
 
-logo: {
-  width: '100%',
-  height: '100%',
-},
-
-  departmentTitle: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: COLORS.textPrimary,
-    textAlign: 'center',
-    letterSpacing: 0.5,
+  logo: {
+    width: '100%',
+    height: '100%',
   },
 
   applicationTitle: {
-  fontSize: 16,
-  color: '#EF727D',
-  textAlign: 'center',
-  marginTop: 4,
-  lineHeight: 23,
-},
+    fontSize: TYPOGRAPHY.fontSize.body,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    fontWeight: TYPOGRAPHY.fontWeight.medium,
+    color: '#EF727D',
+    textAlign: 'center',
+    marginTop: SPACING.xs,
+    lineHeight: 23,
+  },
 
   // Welcome Section
   welcomeSection: {
@@ -205,18 +205,21 @@ logo: {
   },
 
   welcomeTitle: {
-    fontSize: 30,
-    fontWeight: '700',
+    fontSize: TYPOGRAPHY.fontSize.heading + 6,
+    fontFamily: TYPOGRAPHY.fontFamily.bold,
+    fontWeight: TYPOGRAPHY.fontWeight.bold,
     color: COLORS.textPrimary,
-    marginBottom: 18,
+    marginBottom: SPACING.md + 6,
   },
 
   welcomeDescription: {
-    fontSize: 16,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    fontWeight: TYPOGRAPHY.fontWeight.regular,
     color: COLORS.textSecondary,
     textAlign: 'center',
     lineHeight: 23,
-    paddingHorizontal: 5,
+    paddingHorizontal: SPACING.xs,
   },
 
   // Login Form
@@ -227,10 +230,10 @@ logo: {
   inputWrapper: {
     height: 76,
     borderWidth: 1.5,
-    borderColor: '#C8C8C8',
+    borderColor: COLORS.border,
     borderRadius: 12,
-    marginTop: 20,
-    marginBottom: 24,
+    marginTop: SPACING.lg + 4,
+    marginBottom: SPACING.xl + 4,
     justifyContent: 'center',
     position: 'relative',
   },
@@ -239,17 +242,20 @@ logo: {
     position: 'absolute',
     top: -12,
     left: 25,
-    paddingHorizontal: 10,
+    paddingHorizontal: SPACING.sm + 2,
     backgroundColor: COLORS.white,
-    fontSize: 14,
-    color: '#999999',
+    fontSize: TYPOGRAPHY.fontSize.label,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    fontWeight: TYPOGRAPHY.fontWeight.regular,
+    color: COLORS.textSecondary,
     zIndex: 1,
   },
 
   input: {
     height: '100%',
     paddingHorizontal: 25,
-    fontSize: 19,
+    fontSize: TYPOGRAPHY.fontSize.body + 3,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
     color: COLORS.textPrimary,
   },
 
@@ -257,7 +263,8 @@ logo: {
     height: '100%',
     paddingHorizontal: 25,
     paddingRight: 65,
-    fontSize: 19,
+    fontSize: TYPOGRAPHY.fontSize.body + 3,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
     color: COLORS.textPrimary,
   },
 
@@ -267,12 +274,7 @@ logo: {
     height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 5,
-  },
-
-  eyeText: {
-    fontSize: 25,
-    color: '#777777',
+    paddingHorizontal: SPACING.xs + 1,
   },
 
   // Login Button
@@ -282,16 +284,15 @@ logo: {
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 30,
+    marginTop: SPACING.xxl + 6,
   },
 
   loginButtonText: {
     color: COLORS.white,
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: TYPOGRAPHY.fontSize.title,
+    fontFamily: TYPOGRAPHY.fontFamily.bold,
+    fontWeight: TYPOGRAPHY.fontWeight.bold,
   },
 });
 
 export default LoginScreen;
-
- 

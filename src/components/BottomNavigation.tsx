@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 
 import COLORS from '../theme/colors';
+import TYPOGRAPHY from '../theme/typography';
+import SPACING from '../theme/spacing';
 
 const bottomItems = [
   {
@@ -80,7 +82,7 @@ const BottomNavigation = ({
             <Text
               style={[
                 styles.label,
-                {fontSize: 10 * scale},
+                {fontSize: TYPOGRAPHY.fontSize.caption * scale},
                 isActive && styles.activeLabel,
               ]}
               numberOfLines={1}
@@ -115,10 +117,10 @@ const styles = StyleSheet.create({
   },
 
   iconCircle: {
-    backgroundColor: COLORS.border,
+    backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 2,
+    marginBottom: SPACING.xs / 2,
   },
 
   activeIconCircle: {
@@ -133,10 +135,14 @@ const styles = StyleSheet.create({
 
   label: {
     color: COLORS.textSecondary,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    fontWeight: TYPOGRAPHY.fontWeight.regular,
     textAlign: 'center',
   },
 
   activeLabel: {
     color: COLORS.primary,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    fontWeight: TYPOGRAPHY.fontWeight.medium,
   },
 });

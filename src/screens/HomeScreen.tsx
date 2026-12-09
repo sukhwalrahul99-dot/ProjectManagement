@@ -40,7 +40,7 @@ const HomeScreen = () => {
   ];
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
       <StatusBar
         
         barStyle="light-content"
@@ -117,10 +117,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
   },
 
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
+   container: {
+  flex: 1,
+  backgroundColor: COLORS.background,
+  overflow: 'hidden',
+},
 
   header: {
   height: 145,

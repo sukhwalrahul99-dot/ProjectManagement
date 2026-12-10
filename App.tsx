@@ -7,23 +7,25 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import MyProjectsScreen from './src/screens/MyProjectsScreen';
+import MyAssignmentsScreen from './src/screens/MyAssignmentsScreen';
+import MyApprovalsScreen from './src/screens/MyApprovalsScreen';
+import ReportsScreen from './src/screens/ReportsScreen';
+
 import {runMigrations} from './src/database/migrations';
 
-import ReportsScreen from './src/screens/ReportsScreen';
 const Stack = createNativeStackNavigator();
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
- useEffect(() => {
-  try {
-    runMigrations();
-    console.log('Database Ready');
-  } catch (error) {
-    console.error('Database Migration Error:', error);
-  }
-}, []);
-
+  useEffect(() => {
+    try {
+      runMigrations();
+      console.log('Database Ready');
+    } catch (error) {
+      console.error('Database Migration Error:', error);
+    }
+  }, []);
 
   return (
     <SafeAreaProvider>
@@ -32,6 +34,11 @@ const App = () => {
           <Stack.Navigator screenOptions={{headerShown: false}}>
             <Stack.Screen name="Home" component={HomeScreen} />
             <Stack.Screen name="MyProjects" component={MyProjectsScreen} />
+            <Stack.Screen
+              name="MyAssignments"
+              component={MyAssignmentsScreen}
+            />
+            <Stack.Screen name="MyApprovals" component={MyApprovalsScreen} />
             <Stack.Screen name="Reports" component={ReportsScreen} />
           </Stack.Navigator>
         </NavigationContainer>

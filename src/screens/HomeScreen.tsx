@@ -9,15 +9,18 @@ import {
   ScrollView,
   StatusBar,
 } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import BottomNavigation from '../components/BottomNavigation';
+
 import {useNavigation} from '@react-navigation/native';
+import {SafeAreaView} from 'react-native-safe-area-context';
+
+import BottomNavigation from '../components/BottomNavigation';
 import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
 import SPACING from '../theme/spacing';
 
 const HomeScreen = () => {
-    const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>();
+
   const menuItems = [
     {
       title: 'My Projects',
@@ -41,15 +44,30 @@ const HomeScreen = () => {
     },
   ];
 
+  // MENU NAVIGATION
+  const handleMenuPress = (title: string) => {
+    console.log('MENU PRESSED:', title);
+
+    if (title === 'My Projects') {
+      navigation.navigate('MyProjects');
+    } else if (title === 'My Approvals') {
+      navigation.navigate('MyApprovals');
+    } else if (title === 'My Assignments') {
+      navigation.navigate('MyAssignments');
+    } else if (title === 'Reports') {
+      navigation.navigate('Reports');
+    }
+  };
+
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-      <StatusBar
-        
-        barStyle="light-content"
-      />
+    <SafeAreaView
+      style={styles.safeArea}
+      edges={['top', 'left', 'right', 'bottom']}>
+
+      <StatusBar barStyle="light-content" />
 
       <View style={styles.container}>
-        {/* Header */}
+        {/* HEADER */}
         <View style={styles.header}>
           <Text style={styles.headerTitle}>HOME</Text>
 
@@ -68,27 +86,23 @@ const HomeScreen = () => {
           </View>
         </View>
 
-        {/* Main Content */}
+        {/* MAIN CONTENT */}
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}>
+
           <View style={styles.mainCard}>
             <Text style={styles.heading}>Track Your Work</Text>
 
             <View style={styles.grid}>
               {menuItems.map((item, index) => (
-               <TouchableOpacity
-  key={index}
-  style={styles.menuCard}
-  activeOpacity={0.8}
- onPress={() => {
-  if (item.title === 'My Projects') {
-    navigation.navigate('MyProjects');
-  } else if (item.title === 'Reports') {
-    navigation.navigate('Reports');
-  }
-}}>
+                <TouchableOpacity
+                  key={index}
+                  style={styles.menuCard}
+                  activeOpacity={0.8}
+                  onPress={() => handleMenuPress(item.title)}>
+
                   <View
                     style={[
                       styles.iconCircle,
@@ -101,14 +115,16 @@ const HomeScreen = () => {
                     />
                   </View>
 
-                  <Text style={styles.menuTitle}>{item.title}</Text>
+                  <Text style={styles.menuTitle}>
+                    {item.title}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
           </View>
         </ScrollView>
 
-        {/* Bottom Navigation */}
+        {/* BOTTOM NAVIGATION */}
         <BottomNavigation
           activeTab="Home"
           onTabPress={tab => console.log(tab)}
@@ -120,30 +136,34 @@ const HomeScreen = () => {
 
 export default HomeScreen;
 
+// --------------------------------------------------
+// STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.primary,
   },
 
-   container: {
-  flex: 1,
-  backgroundColor: COLORS.background,
-  overflow: 'hidden',
-},
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    overflow: 'hidden',
+  },
 
   header: {
-  height: 145,
-  width: '100%',
-  backgroundColor: COLORS.primary,
-  flexDirection: 'row',
-  justifyContent: 'center',
-  alignItems: 'flex-start',
-  position: 'relative',
-  paddingTop: 20,
-  borderBottomLeftRadius: 60,
-  borderBottomRightRadius: 0,
-},
+    height: 145,
+    width: '100%',
+    backgroundColor: COLORS.primary,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    position: 'relative',
+    paddingTop: 20,
+    borderBottomLeftRadius: 60,
+    borderBottomRightRadius: 0,
+  },
 
   headerTitle: {
     color: COLORS.white,
@@ -204,13 +224,13 @@ const styles = StyleSheet.create({
     shadowOffset: {width: 0, height: 2},
   },
 
- heading: {
-  fontSize: TYPOGRAPHY.fontSize.heading,
-  fontWeight: TYPOGRAPHY.fontWeight.bold,
-  color: COLORS.textPrimary,
-  textAlign: 'center',
-  marginBottom: SPACING.xxxl,
-},
+  heading: {
+    fontSize: TYPOGRAPHY.fontSize.heading,
+    fontWeight: TYPOGRAPHY.fontWeight.bold,
+    color: COLORS.textPrimary,
+    textAlign: 'center',
+    marginBottom: SPACING.xxxl,
+  },
 
   grid: {
     flexDirection: 'row',
@@ -249,12 +269,10 @@ const styles = StyleSheet.create({
     height: 31,
   },
 
- menuTitle: {
-  color: COLORS.textPrimary,
-  fontSize: TYPOGRAPHY.fontSize.body,
-  fontWeight: TYPOGRAPHY.fontWeight.medium,
-  textAlign: 'center',
-},
+  menuTitle: {
+    color: COLORS.textPrimary,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    fontWeight: TYPOGRAPHY.fontWeight.medium,
+    textAlign: 'center',
+  },
 });
-
-

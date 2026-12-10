@@ -11,11 +11,13 @@ import {
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import BottomNavigation from '../components/BottomNavigation';
+import {useNavigation} from '@react-navigation/native';
 import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
 import SPACING from '../theme/spacing';
 
 const HomeScreen = () => {
+    const navigation = useNavigation<any>();
   const menuItems = [
     {
       title: 'My Projects',
@@ -76,10 +78,17 @@ const HomeScreen = () => {
 
             <View style={styles.grid}>
               {menuItems.map((item, index) => (
-                <TouchableOpacity
-                  key={index}
-                  style={styles.menuCard}
-                  activeOpacity={0.8}>
+               <TouchableOpacity
+  key={index}
+  style={styles.menuCard}
+  activeOpacity={0.8}
+ onPress={() => {
+  if (item.title === 'My Projects') {
+    navigation.navigate('MyProjects');
+  } else if (item.title === 'Reports') {
+    navigation.navigate('Reports');
+  }
+}}>
                   <View
                     style={[
                       styles.iconCircle,
@@ -247,3 +256,5 @@ const styles = StyleSheet.create({
   textAlign: 'center',
 },
 });
+
+

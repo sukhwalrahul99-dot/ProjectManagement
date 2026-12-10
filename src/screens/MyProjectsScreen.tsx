@@ -1,5 +1,473 @@
 
-import React, {useState} from 'react';
+// import React, {useState} from 'react';
+// import {
+//   View,
+//   Text,
+//   StyleSheet,
+//   ScrollView,
+//   TouchableOpacity,
+//   StatusBar,
+//   useWindowDimensions,
+// } from 'react-native';
+
+// import {SafeAreaView} from 'react-native-safe-area-context';
+
+// import {
+//   ArrowLeft,
+//   RefreshCw,
+//   Filter,
+//   ClipboardList,
+//   UserRound,
+//   Factory,
+//   Network,
+//   FilePenLine,
+//   ListChecks,
+// } from 'lucide-react-native';
+
+// import BottomNavigation from '../components/BottomNavigation';
+// import COLORS from '../theme/colors';
+// import TYPOGRAPHY from '../theme/typography';
+// import SPACING from '../theme/spacing';
+
+// const TEAL = '#009F91';
+
+// const tabs = ['All', 'Initiation', 'Planning', 'Execution', 'Closing'];
+
+// const projects = [
+//   {
+//     id: '1',
+//     name: '04',
+//     owner: 'System Account',
+//     sector: 'Sector1',
+//     department: 'Department1',
+//     phase: 'Initiation',
+//     status: '',
+//     planned: 0,
+//     completion: 0,
+//   },
+//   {
+//     id: '2',
+//     name: '144',
+//     owner: 'System Account',
+//     sector: '',
+//     department: '',
+//     phase: '',
+//     status: '',
+//     planned: 0,
+//     completion: 0,
+//   },
+//   {
+//     id: '3',
+//     name: 'Project 03',
+//     owner: 'System Account',
+//     sector: 'Sector2',
+//     department: 'Department2',
+//     phase: 'Planning',
+//     status: 'In Progress',
+//     planned: 40,
+//     completion: 20,
+//   },
+// ];
+
+// const ProjectInfo = ({
+//   icon,
+//   label,
+//   value,
+// }: {
+//   icon: React.ReactNode;
+//   label: string;
+//   value: string;
+// }) => (
+//   <View style={styles.infoItem}>
+//     <View style={styles.infoIcon}>{icon}</View>
+
+//     <View style={styles.infoTextContainer}>
+//       <Text style={styles.infoLabel}>{label}</Text>
+//       <Text style={styles.infoValue}>{value || ' '}</Text>
+//     </View>
+//   </View>
+// );
+
+// const ProgressItem = ({
+//   label,
+//   value,
+// }: {
+//   label: string;
+//   value: number;
+// }) => (
+//   <View style={styles.progressContainer}>
+//     <View style={styles.progressHeader}>
+//       <Text style={styles.progressLabel}>{label}</Text>
+//       <Text style={styles.progressValue}>{value}%</Text>
+//     </View>
+
+//     <View style={styles.progressBackground}>
+//       <View
+//         style={[
+//           styles.progressFill,
+//           {width: `${Math.min(100, Math.max(0, value))}%`},
+//         ]}
+//       />
+//     </View>
+//   </View>
+// );
+
+// const ProjectCard = ({item}: {item: (typeof projects)[number]}) => (
+//   <TouchableOpacity activeOpacity={0.95} style={styles.card}>
+//     <View style={styles.infoGrid}>
+//       <ProjectInfo
+//         icon={<ClipboardList size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Project Name"
+//         value={item.name}
+//       />
+
+//       <ProjectInfo
+//         icon={<UserRound size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Owner"
+//         value={item.owner}
+//       />
+
+//       <ProjectInfo
+//         icon={<Factory size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Sector"
+//         value={item.sector}
+//       />
+
+//       <ProjectInfo
+//         icon={<Network size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Department"
+//         value={item.department}
+//       />
+
+//       <ProjectInfo
+//         icon={<FilePenLine size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Project Phase"
+//         value={item.phase}
+//       />
+
+//       <ProjectInfo
+//         icon={<ListChecks size={31} color={TEAL} strokeWidth={1.6} />}
+//         label="Project Status"
+//         value={item.status}
+//       />
+//     </View>
+
+//     <View style={styles.cardDivider} />
+
+//     <ProgressItem label="Planned Completion" value={item.planned} />
+//     <ProgressItem label="Completion" value={item.completion} />
+//   </TouchableOpacity>
+// );
+
+// const MyProjectsScreen = ({navigation}: any) => {
+//   const [selectedTab, setSelectedTab] = useState('All');
+//   const {width} = useWindowDimensions();
+
+//   const isSmallScreen = width < 380;
+
+//   const filteredProjects =
+//     selectedTab === 'All'
+//       ? projects
+//       : projects.filter(item => item.phase === selectedTab);
+
+//   return (
+//     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+//       <StatusBar  barStyle="light-content" />
+
+//       {/* Header */}
+//       <View style={styles.header}>
+//         <View style={styles.topBar}>
+//           <TouchableOpacity
+          
+//             onPress={() => navigation?.goBack?.()}
+//             style={styles.headerButton}>
+//             <ArrowLeft size={32} color="#FFFFFF" strokeWidth={1.8} />
+//           </TouchableOpacity>
+
+//           <Text style={styles.headerTitle}>MY PROJECTS</Text>
+
+//           <View style={styles.headerActions}>
+//             <TouchableOpacity
+//               style={styles.headerButton}
+//               onPress={() => setSelectedTab('All')}>
+//               <RefreshCw size={31} color="#FFFFFF" strokeWidth={2} />
+//             </TouchableOpacity>
+
+//             <TouchableOpacity style={styles.headerButton}>
+//               <Filter size={30} color="#FFFFFF" strokeWidth={1.8} />
+//             </TouchableOpacity>
+//           </View>
+//         </View>
+
+//         {/* Project Tabs */}
+//         <ScrollView
+//           horizontal
+//           showsHorizontalScrollIndicator={false}
+//           contentContainerStyle={styles.tabContainer}>
+//           {tabs.map(tab => (
+//             <TouchableOpacity
+//               key={tab}
+//               style={styles.tab}
+//               onPress={() => setSelectedTab(tab)}>
+//               <Text
+//                 style={[
+//                   styles.tabText,
+//                   selectedTab === tab && styles.activeTabText,
+//                   isSmallScreen && styles.smallTabText,
+//                 ]}>
+//                 {tab}
+//               </Text>
+
+//               {selectedTab === tab && (
+//                 <View style={styles.activeIndicator} />
+//               )}
+//             </TouchableOpacity>
+//           ))}
+//         </ScrollView>
+//       </View>
+
+//       {/* Project List */}
+//       <View style={styles.content}>
+//         <ScrollView
+//           showsVerticalScrollIndicator={false}
+//           contentContainerStyle={styles.projectList}>
+//           {filteredProjects.length > 0 ? (
+//             filteredProjects.map(item => (
+//               <ProjectCard key={item.id} item={item} />
+//             ))
+//           ) : (
+//             <Text style={styles.emptyText}>
+//               No projects available
+//             </Text>
+//           )}
+//         </ScrollView>
+//       </View>
+
+//       {/* Bottom Navigation */}
+//       <BottomNavigation
+//         activeTab="My Projects"
+//         onTabPress={tab => {
+//           if (tab === 'Home') {
+//             navigation?.navigate?.('Home');
+//           } else if (tab === 'My Projects') {
+//             navigation?.navigate?.('MyProjects');
+//           } else {
+//             console.log(tab);
+//           }
+//         }}
+//       />
+//     </SafeAreaView>
+//   );
+// };
+
+// export default MyProjectsScreen;
+
+// const styles = StyleSheet.create({
+//   safeArea: {
+//     flex: 1,
+//     backgroundColor: '#F8FCF8',
+//   },
+
+//   header: {
+//   height: 240,
+//   backgroundColor: TEAL,
+//   paddingTop: 2,
+//   borderBottomLeftRadius: 60,
+//   borderBottomRightRadius: 0,
+// },
+
+//   topBar: {
+//     height: 85,
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     justifyContent: 'space-between',
+//     paddingHorizontal: SPACING.md,
+//   },
+
+//   headerButton: {
+//     width: 42,
+//     height: 48,
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//   },
+
+//   headerTitle: {
+//     flex: 1,
+//     color: COLORS.white,
+//     fontSize: TYPOGRAPHY.fontSize.title + 4,
+//     fontFamily: TYPOGRAPHY.fontFamily.medium,
+//     fontWeight: '600',
+//     textAlign: 'center',
+//   },
+
+//   headerActions: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//   },
+
+//   tabContainer: {
+//     paddingHorizontal: SPACING.md,
+//     height: 65,
+//     alignItems: 'center',
+//   },
+
+//   tab: {
+//     minWidth: 95,
+//     height: 65,
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//     paddingHorizontal: SPACING.sm,
+//   },
+
+//   tabText: {
+//     color: '#D5F3EF',
+//     fontSize: TYPOGRAPHY.fontSize.body,
+//     fontFamily: TYPOGRAPHY.fontFamily.medium,
+//   },
+
+//   smallTabText: {
+//     fontSize: 14,
+//   },
+
+//   activeTabText: {
+//     color: COLORS.white,
+//     fontWeight: '700',
+//   },
+
+//   activeIndicator: {
+//     position: 'absolute',
+//     bottom: 0,
+//     width: 75,
+//     height: 5,
+//     backgroundColor: COLORS.white,
+//   },
+
+//   content: {
+//   flex: 1,
+//   marginTop: -65,
+//   zIndex: 1,
+// },
+
+//  projectList: {
+//   paddingHorizontal: SPACING.lg,
+//   paddingTop: SPACING.md,
+//   paddingBottom: SPACING.lg,
+// },
+
+//   card: {
+//     backgroundColor: COLORS.white,
+//     borderRadius: 25,
+//     paddingHorizontal: SPACING.lg,
+//     paddingTop: SPACING.xl,
+//     paddingBottom: SPACING.md,
+//     marginBottom: SPACING.lg,
+//     elevation: 3,
+//     shadowColor: '#000000',
+//     shadowOffset: {width: 0, height: 3},
+//     shadowOpacity: 0.12,
+//     shadowRadius: 5,
+//   },
+
+//   infoGrid: {
+//     flexDirection: 'row',
+//     flexWrap: 'wrap',
+//     justifyContent: 'space-between',
+//   },
+
+//   infoItem: {
+//     width: '49%',
+//     minHeight: 90,
+//     flexDirection: 'row',
+//     alignItems: 'flex-start',
+//     paddingRight: 4,
+//   },
+
+//   infoIcon: {
+//     width: 42,
+//     marginRight: SPACING.sm,
+//     paddingTop: 1,
+//   },
+
+//   infoTextContainer: {
+//     flex: 1,
+//   },
+
+//   infoLabel: {
+//     color: '#C2C8C7',
+//     fontSize: TYPOGRAPHY.fontSize.body,
+//     fontFamily: TYPOGRAPHY.fontFamily.regular,
+//     marginTop: 3,
+//   },
+
+//   infoValue: {
+//     color: '#303030',
+//     fontSize: TYPOGRAPHY.fontSize.title,
+//     fontFamily: TYPOGRAPHY.fontFamily.regular,
+//     marginTop: SPACING.sm,
+//     lineHeight: 29,
+//     flexWrap: 'wrap',
+//   },
+
+//   cardDivider: {
+//     height: 1,
+//     backgroundColor: '#C8C8C8',
+//     marginTop: 5,
+//     marginBottom: SPACING.lg,
+//   },
+
+//   progressContainer: {
+//     marginBottom: SPACING.lg,
+//   },
+
+//   progressHeader: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     alignItems: 'center',
+//     marginBottom: SPACING.sm,
+//   },
+
+//   progressLabel: {
+//     color: '#454545',
+//     fontSize: TYPOGRAPHY.fontSize.body + 1,
+//     fontFamily: TYPOGRAPHY.fontFamily.medium,
+//     flexShrink: 1,
+//   },
+
+//   progressValue: {
+//     color: '#454545',
+//     fontSize: TYPOGRAPHY.fontSize.body + 1,
+//     fontFamily: TYPOGRAPHY.fontFamily.medium,
+//     marginLeft: SPACING.sm,
+//   },
+
+//   progressBackground: {
+//     height: 7,
+//     backgroundColor: '#E3E3E3',
+//     borderRadius: 10,
+//     overflow: 'hidden',
+//   },
+
+//   progressFill: {
+//     height: '100%',
+//     backgroundColor: TEAL,
+//     borderRadius: 10,
+//   },
+
+//   emptyText: {
+//     textAlign: 'center',
+//     marginTop: 50,
+//     fontSize: TYPOGRAPHY.fontSize.body,
+//     color: COLORS.textSecondary,
+//   },
+// });
+
+
+
+
+
+
+
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -7,14 +475,39 @@ import {
   ScrollView,
   TouchableOpacity,
   StatusBar,
-  SafeAreaView,
+  useWindowDimensions,
 } from 'react-native';
+
+import {SafeAreaView} from 'react-native-safe-area-context';
+
+import {
+  ArrowLeft,
+  RefreshCw,
+  Filter,
+  ClipboardList,
+  UserRound,
+  Factory,
+  Network,
+  FilePenLine,
+  ListChecks,
+} from 'lucide-react-native';
+
+import BottomNavigation from '../components/BottomNavigation';
+import COLORS from '../theme/colors';
+import TYPOGRAPHY from '../theme/typography';
+import SPACING from '../theme/spacing';
+
+import { CopyPlus} from 'lucide-react-native';
+
+import {projectService} from '../services/projectService';
+import {Project} from '../models/Project';
 
 const TEAL = '#009F91';
 
 const tabs = ['All', 'Initiation', 'Planning', 'Execution', 'Closing'];
 
-const projects = [
+// Initial sample data - inserted only when database is empty
+const initialProjects: Project[] = [
   {
     id: '1',
     name: '04',
@@ -55,12 +548,13 @@ const ProjectInfo = ({
   label,
   value,
 }: {
-  icon: string;
+  icon: React.ReactNode;
   label: string;
   value: string;
 }) => (
   <View style={styles.infoItem}>
-    <Text style={styles.infoIcon}>{icon}</Text>
+    <View style={styles.infoIcon}>{icon}</View>
+
     <View style={styles.infoTextContainer}>
       <Text style={styles.infoLabel}>{label}</Text>
       <Text style={styles.infoValue}>{value || ' '}</Text>
@@ -83,77 +577,104 @@ const ProgressItem = ({
 
     <View style={styles.progressBackground}>
       <View
-        style={[styles.progressFill, {width: `${value}%`}]}
+        style={[
+          styles.progressFill,
+          {width: `${Math.min(100, Math.max(0, value))}%`},
+        ]}
       />
     </View>
   </View>
 );
 
-const ProjectCard = ({item}: {item: (typeof projects)[number]}) => (
-  <TouchableOpacity activeOpacity={0.9} style={styles.card}>
+const ProjectCard = ({item}: {item: Project}) => (
+  <TouchableOpacity activeOpacity={0.95} style={styles.card}>
     <View style={styles.infoGrid}>
       <ProjectInfo
-        icon="▤"
+        icon={<ClipboardList size={31} color={TEAL} strokeWidth={1.6} />}
         label="Project Name"
         value={item.name}
       />
+
       <ProjectInfo
-        icon="♙"
+        icon={<UserRound size={31} color={TEAL} strokeWidth={1.6} />}
         label="Owner"
-        value={item.owner}
+        value={item.owner ?? ''}
       />
+
       <ProjectInfo
-        icon="♧"
+        icon={<Factory size={31} color={TEAL} strokeWidth={1.6} />}
         label="Sector"
-        value={item.sector}
+        value={item.sector ?? ''}
       />
+
       <ProjectInfo
-        icon="⚑"
+        icon={<Network size={31} color={TEAL} strokeWidth={1.6} />}
         label="Department"
-        value={item.department}
+        value={item.department ?? ''}
       />
+
       <ProjectInfo
-        icon="▱"
+        icon={<FilePenLine size={31} color={TEAL} strokeWidth={1.6} />}
         label="Project Phase"
-        value={item.phase}
+        value={item.phase ?? ''}
       />
+
       <ProjectInfo
-        icon="▤"
+        icon={<ListChecks size={31} color={TEAL} strokeWidth={1.6} />}
         label="Project Status"
-        value={item.status}
+        value={item.status ?? ''}
       />
     </View>
 
     <View style={styles.cardDivider} />
 
-    <ProgressItem
-      label="Planned Completion"
-      value={item.planned}
-    />
-
-    <ProgressItem
-      label="Completion"
-      value={item.completion}
-    />
+    <ProgressItem label="Planned Completion" value={item.planned ?? 0} />
+    <ProgressItem label="Completion" value={item.completion ?? 0} />
   </TouchableOpacity>
 );
 
 const MyProjectsScreen = ({navigation}: any) => {
   const [selectedTab, setSelectedTab] = useState('All');
+  const [projects, setProjects] = useState<Project[]>([]);
 
+  const {width} = useWindowDimensions();
+  const isSmallScreen = width < 380;
+
+  // Load projects from SQLite
+  const loadProjects = () => {
+    try {
+      let savedProjects = projectService.getProjects();
+
+      // Insert initial sample projects only when database is empty
+      if (savedProjects.length === 0) {
+        initialProjects.forEach(project => {
+          projectService.addProject(project);
+        });
+
+        savedProjects = projectService.getProjects();
+      }
+
+      setProjects(savedProjects);
+
+      console.log('Projects Loaded From SQLite:', savedProjects);
+    } catch (error) {
+      console.error('Load Projects Error:', error);
+    }
+  };
+
+  useEffect(() => {
+    loadProjects();
+  }, []);
+
+  // Filter projects according to selected phase
   const filteredProjects =
     selectedTab === 'All'
       ? projects
-      : projects.filter(
-          item => item.phase === selectedTab,
-        );
+      : projects.filter(item => item.phase === selectedTab);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar
-        
-        barStyle="light-content"
-      />
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View style={styles.header}>
@@ -161,7 +682,7 @@ const MyProjectsScreen = ({navigation}: any) => {
           <TouchableOpacity
             onPress={() => navigation?.goBack?.()}
             style={styles.headerButton}>
-            <Text style={styles.backIcon}>‹</Text>
+            <ArrowLeft size={32} color="#FFFFFF" strokeWidth={1.8} />
           </TouchableOpacity>
 
           <Text style={styles.headerTitle}>MY PROJECTS</Text>
@@ -169,17 +690,20 @@ const MyProjectsScreen = ({navigation}: any) => {
           <View style={styles.headerActions}>
             <TouchableOpacity
               style={styles.headerButton}
-              onPress={() => setSelectedTab('All')}>
-              <Text style={styles.actionIcon}>⟳</Text>
+              onPress={() => {
+                setSelectedTab('All');
+                loadProjects();
+              }}>
+              <RefreshCw size={31} color="#FFFFFF" strokeWidth={2} />
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.headerButton}>
-              <Text style={styles.actionIcon}>▽</Text>
+              <Filter size={30} color="#FFFFFF" strokeWidth={1.8} />
             </TouchableOpacity>
           </View>
         </View>
 
-        {/* Tabs */}
+        {/* Project Tabs */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -193,6 +717,7 @@ const MyProjectsScreen = ({navigation}: any) => {
                 style={[
                   styles.tabText,
                   selectedTab === tab && styles.activeTabText,
+                  isSmallScreen && styles.smallTabText,
                 ]}>
                 {tab}
               </Text>
@@ -205,7 +730,7 @@ const MyProjectsScreen = ({navigation}: any) => {
         </ScrollView>
       </View>
 
-      {/* Project Listing */}
+      {/* Project List */}
       <View style={styles.content}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -223,236 +748,219 @@ const MyProjectsScreen = ({navigation}: any) => {
       </View>
 
       {/* Bottom Navigation */}
-      <View style={styles.bottomNavigation}>
-        <TouchableOpacity style={styles.bottomItem}>
-          <Text style={styles.bottomIcon}>⌂</Text>
-          <Text style={styles.bottomLabel}>Home</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.bottomItem}>
-          <View style={styles.activeBottomIcon}>
-            <Text style={styles.activeIconText}>♧</Text>
-          </View>
-          <Text style={styles.activeBottomLabel}>My Projects</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.bottomItem}>
-          <Text style={styles.bottomIcon}>♧</Text>
-          <Text style={styles.bottomLabel}>My Approvals</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.bottomItem}>
-          <Text style={styles.bottomIcon}>▤</Text>
-          <Text style={styles.bottomLabel}>My Assignments</Text>
-        </TouchableOpacity>
-      </View>
+      <BottomNavigation
+        activeTab="My Projects"
+        onTabPress={tab => {
+          if (tab === 'Home') {
+            navigation?.navigate?.('Home');
+          } else if (tab === 'My Projects') {
+            navigation?.navigate?.('MyProjects');
+          } else {
+            console.log(tab);
+          }
+        }}
+      />
     </SafeAreaView>
   );
 };
 
 export default MyProjectsScreen;
 
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#F8FCF8',
   },
+
   header: {
+    height: 240,
     backgroundColor: TEAL,
-    height: 235,
-    paddingTop: 5,
+    paddingTop: 2,
+    borderBottomLeftRadius: 60,
+    borderBottomRightRadius: 0,
   },
+
   topBar: {
     height: 85,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 22,
+    paddingHorizontal: SPACING.md,
   },
+
   headerButton: {
     width: 42,
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backIcon: {
-    color: '#FFFFFF',
-    fontSize: 48,
-    fontWeight: '300',
-  },
+
   headerTitle: {
-    color: '#FFFFFF',
-    fontSize: 25,
+    flex: 1,
+    color: COLORS.white,
+    fontSize: TYPOGRAPHY.fontSize.title + 4,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
     fontWeight: '600',
-    letterSpacing: 0.5,
+    textAlign: 'center',
   },
+
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  actionIcon: {
-    color: '#FFFFFF',
-    fontSize: 38,
-  },
+
   tabContainer: {
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.md,
     height: 65,
     alignItems: 'center',
   },
+
   tab: {
     minWidth: 95,
     height: 65,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: SPACING.sm,
   },
+
   tabText: {
     color: '#D5F3EF',
-    fontSize: 17,
-    fontWeight: '500',
+    fontSize: TYPOGRAPHY.fontSize.body,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
   },
+
+  smallTabText: {
+    fontSize: 14,
+  },
+
   activeTabText: {
-    color: '#FFFFFF',
+    color: COLORS.white,
     fontWeight: '700',
   },
+
   activeIndicator: {
     position: 'absolute',
     bottom: 0,
     width: 75,
     height: 5,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.white,
   },
+
   content: {
     flex: 1,
-    marginTop: -5,
+    marginTop: -65,
+    zIndex: 1,
   },
+
   projectList: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 20,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.lg,
   },
+
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 27,
-    paddingHorizontal: 24,
-    paddingTop: 28,
-    paddingBottom: 24,
-    marginBottom: 22,
-    elevation: 4,
+    backgroundColor: COLORS.white,
+    borderRadius: 25,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.xl,
+    paddingBottom: SPACING.md,
+    marginBottom: SPACING.lg,
+    elevation: 3,
     shadowColor: '#000000',
     shadowOffset: {width: 0, height: 3},
     shadowOpacity: 0.12,
     shadowRadius: 5,
   },
+
   infoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
   },
+
   infoItem: {
-    width: '48%',
+    width: '49%',
     minHeight: 90,
     flexDirection: 'row',
     alignItems: 'flex-start',
+    paddingRight: 4,
   },
+
   infoIcon: {
-    color: TEAL,
-    fontSize: 32,
-    width: 48,
-    marginRight: 8,
+    width: 42,
+    marginRight: SPACING.sm,
+    paddingTop: 1,
   },
+
   infoTextContainer: {
     flex: 1,
   },
+
   infoLabel: {
     color: '#C2C8C7',
-    fontSize: 16,
-    marginTop: 5,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    marginTop: 3,
   },
+
   infoValue: {
     color: '#303030',
-    fontSize: 20,
-    marginTop: 10,
+    fontSize: TYPOGRAPHY.fontSize.title,
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    marginTop: SPACING.sm,
     lineHeight: 29,
+    flexWrap: 'wrap',
   },
+
   cardDivider: {
     height: 1,
     backgroundColor: '#C8C8C8',
     marginTop: 5,
-    marginBottom: 23,
+    marginBottom: SPACING.lg,
   },
+
   progressContainer: {
-    marginBottom: 22,
+    marginBottom: SPACING.lg,
   },
+
   progressHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    alignItems: 'center',
+    marginBottom: SPACING.sm,
   },
+
   progressLabel: {
     color: '#454545',
-    fontSize: 18,
-    fontWeight: '500',
+    fontSize: TYPOGRAPHY.fontSize.body + 1,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    flexShrink: 1,
   },
+
   progressValue: {
     color: '#454545',
-    fontSize: 18,
+    fontSize: TYPOGRAPHY.fontSize.body + 1,
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    marginLeft: SPACING.sm,
   },
+
   progressBackground: {
     height: 7,
     backgroundColor: '#E3E3E3',
     borderRadius: 10,
     overflow: 'hidden',
   },
+
   progressFill: {
     height: '100%',
     backgroundColor: TEAL,
     borderRadius: 10,
   },
+
   emptyText: {
     textAlign: 'center',
     marginTop: 50,
-    fontSize: 17,
-    color: '#777777',
-  },
-  bottomNavigation: {
-    height: 82,
-    backgroundColor: '#FFFFFF',
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    elevation: 10,
-  },
-  bottomItem: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bottomIcon: {
-    fontSize: 27,
-    color: '#69B8AD',
-    marginBottom: 3,
-  },
-  bottomLabel: {
-    fontSize: 12,
-    color: '#777777',
-  },
-  activeBottomIcon: {
-    width: 43,
-    height: 43,
-    borderRadius: 25,
-    backgroundColor: TEAL,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeIconText: {
-    color: '#FFFFFF',
-    fontSize: 25,
-  },
-  activeBottomLabel: {
-    color: TEAL,
-    fontSize: 12,
-    marginTop: 3,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    color: COLORS.textSecondary,
   },
 });
-

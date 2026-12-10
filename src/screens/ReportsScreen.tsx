@@ -42,7 +42,6 @@ const ReportsScreen = () => {
       edges={['top', 'left', 'right']}>
 
       <StatusBar
-        
         barStyle="light-content"
       />
 

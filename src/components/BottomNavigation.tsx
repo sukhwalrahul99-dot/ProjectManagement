@@ -6,12 +6,12 @@ import {
   Image,
   TouchableOpacity,
   StyleSheet,
-  useWindowDimensions,
 } from 'react-native';
+
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
-import SPACING from '../theme/spacing';
 
 const bottomItems = [
   {
@@ -41,11 +41,17 @@ const BottomNavigation = ({
   activeTab = 'Home',
   onTabPress,
 }: BottomNavigationProps) => {
-  const {width} = useWindowDimensions();
-  const scale = Math.min(width / 400, 1.1);
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.container, {height: 62 * scale}]}>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingBottom: insets.bottom,
+        },
+      ]}>
+
       {bottomItems.map(item => {
         const isActive = activeTab === item.title;
 
@@ -53,81 +59,96 @@ const BottomNavigation = ({
           <TouchableOpacity
             key={item.title}
             style={styles.bottomItem}
-            activeOpacity={0.8}
+            activeOpacity={0.75}
             onPress={() => onTabPress?.(item.title)}>
+
+            {/* ICON CIRCLE */}
+
             <View
               style={[
                 styles.iconCircle,
-                {
-                  width: 29 * scale,
-                  height: 29 * scale,
-                  borderRadius: 15 * scale,
-                },
                 isActive && styles.activeIconCircle,
               ]}>
+
               <Image
                 source={item.icon}
                 style={[
                   styles.icon,
-                  {
-                    width: 18 * scale,
-                    height: 18 * scale,
-                  },
                   isActive && styles.activeIcon,
                 ]}
                 resizeMode="contain"
               />
+
             </View>
+
+            {/* LABEL */}
 
             <Text
               style={[
                 styles.label,
-                {fontSize: TYPOGRAPHY.fontSize.caption * scale},
                 isActive && styles.activeLabel,
               ]}
               numberOfLines={1}
-              adjustsFontSizeToFit>
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}>
+
               {item.title}
+
             </Text>
+
           </TouchableOpacity>
         );
       })}
+
     </View>
   );
 };
 
 export default BottomNavigation;
 
+// ---------------------------------------------
+// STYLES
+// ---------------------------------------------
+
 const styles = StyleSheet.create({
+
   container: {
     width: '100%',
+    minHeight: 64,
     backgroundColor: COLORS.white,
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: '#E9EEEC',
+    paddingTop: 7,
   },
 
   bottomItem: {
     flex: 1,
-    minWidth: 0,
+    height: 55,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   iconCircle: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: SPACING.xs / 2,
+    marginBottom: 3,
   },
 
   activeIconCircle: {
     backgroundColor: COLORS.primary,
   },
 
-  icon: {},
+  icon: {
+    width: 19,
+    height: 19,
+  },
 
   activeIcon: {
     tintColor: COLORS.white,
@@ -135,14 +156,14 @@ const styles = StyleSheet.create({
 
   label: {
     color: COLORS.textSecondary,
+    fontSize: 11,
     fontFamily: TYPOGRAPHY.fontFamily.regular,
-    fontWeight: TYPOGRAPHY.fontWeight.regular,
     textAlign: 'center',
   },
 
   activeLabel: {
     color: COLORS.primary,
     fontFamily: TYPOGRAPHY.fontFamily.medium,
-    fontWeight: TYPOGRAPHY.fontWeight.medium,
   },
+
 });

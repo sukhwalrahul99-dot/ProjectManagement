@@ -24,3 +24,20 @@ export const CREATE_TABLES = [
     )
   `,
 ];
+
+export const PROJECT_V2_COLUMNS = [
+  'project_type TEXT',
+  'portfolio TEXT',
+  'program TEXT',
+  'entity_type TEXT',
+  'entity_name TEXT',
+  'start_date TEXT',
+  'finish_date TEXT',
+  'budget REAL DEFAULT 0',
+  'project_state TEXT',
+  'strategic_objective TEXT',
+  'top_priority TEXT',
+  'project_scope TEXT',
+  'project_impact TEXT',
+  'challenges TEXT',
+];

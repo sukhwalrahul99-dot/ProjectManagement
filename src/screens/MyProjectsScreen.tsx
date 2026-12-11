@@ -467,7 +467,7 @@
 
 
 
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {
   View,
   Text,
@@ -479,6 +479,7 @@ import {
 } from 'react-native';
 
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {useFocusEffect} from '@react-navigation/native';
 
 import {
   ArrowLeft,
@@ -490,6 +491,7 @@ import {
   Network,
   FilePenLine,
   ListChecks,
+    Plus,
 } from 'lucide-react-native';
 
 import BottomNavigation from '../components/BottomNavigation';
@@ -497,7 +499,10 @@ import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
 import SPACING from '../theme/spacing';
 
-import { CopyPlus} from 'lucide-react-native';
+import CommonFilter, {
+  FilterField,
+} from '../components/common/CommonFilter';
+
 
 import {projectService} from '../services/projectService';
 import {Project} from '../models/Project';
@@ -586,8 +591,17 @@ const ProgressItem = ({
   </View>
 );
 
-const ProjectCard = ({item}: {item: Project}) => (
-  <TouchableOpacity activeOpacity={0.95} style={styles.card}>
+const ProjectCard = ({
+  item,
+  onPress,
+}: {
+  item: Project;
+  onPress: () => void;
+}) => (
+  <TouchableOpacity
+    activeOpacity={0.95}
+    style={styles.card}
+    onPress={onPress}>
     <View style={styles.infoGrid}>
       <ProjectInfo
         icon={<ClipboardList size={31} color={TEAL} strokeWidth={1.6} />}
@@ -637,40 +651,111 @@ const MyProjectsScreen = ({navigation}: any) => {
   const [selectedTab, setSelectedTab] = useState('All');
   const [projects, setProjects] = useState<Project[]>([]);
 
+    const [showFilter, setShowFilter] = useState(false);
+
+  const [filterValues, setFilterValues] = useState<
+    Record<string, string>
+  >({
+    sector: '',
+    status: '',
+  });
+
   const {width} = useWindowDimensions();
   const isSmallScreen = width < 380;
 
   // Load projects from SQLite
-  const loadProjects = () => {
-    try {
-      let savedProjects = projectService.getProjects();
+ 
+const loadProjects = useCallback(() => {
+  try {
+    let savedProjects = projectService.getProjects();
 
-      // Insert initial sample projects only when database is empty
-      if (savedProjects.length === 0) {
-        initialProjects.forEach(project => {
-          projectService.addProject(project);
-        });
+    // Insert sample projects only when database is empty
+    if (savedProjects.length === 0) {
+      initialProjects.forEach(project => {
+        projectService.addProject(project);
+      });
 
-        savedProjects = projectService.getProjects();
-      }
-
-      setProjects(savedProjects);
-
-      console.log('Projects Loaded From SQLite:', savedProjects);
-    } catch (error) {
-      console.error('Load Projects Error:', error);
+      savedProjects = projectService.getProjects();
     }
-  };
 
-  useEffect(() => {
+    setProjects(savedProjects);
+
+    console.log('Projects Loaded From SQLite:', savedProjects);
+  } catch (error) {
+    console.error('Load Projects Error:', error);
+  }
+}, []);
+
+useFocusEffect(
+  useCallback(() => {
     loadProjects();
-  }, []);
+  }, [loadProjects]),
+);
+
 
   // Filter projects according to selected phase
-  const filteredProjects =
-    selectedTab === 'All'
-      ? projects
-      : projects.filter(item => item.phase === selectedTab);
+  // Apply tab + Sector + Status filters
+const filteredProjects = projects.filter(item => {
+  const matchesTab =
+    selectedTab === 'All' || item.phase === selectedTab;
+
+  const matchesSector =
+    !filterValues.sector || item.sector === filterValues.sector;
+
+  const matchesStatus =
+    !filterValues.status || item.status === filterValues.status;
+
+  return matchesTab && matchesSector && matchesStatus;
+});
+
+
+      // Generate Sector options from SQLite projects
+const sectorOptions = Array.from(
+  new Set(
+    projects
+      .map(item => item.sector?.trim())
+      .filter((value): value is string => Boolean(value)),
+  ),
+).map(value => ({
+  label: value,
+  value,
+}));
+
+// Generate Status options from SQLite projects
+const statusOptions = Array.from(
+  new Set(
+    projects
+      .map(item => item.status?.trim())
+      .filter((value): value is string => Boolean(value)),
+  ),
+).map(value => ({
+  label: value,
+  value,
+}));
+
+const filterFields: FilterField[] = [
+  {
+    key: 'sector',
+    label: 'Sector',
+    options: sectorOptions,
+    placeholder: 'Select Sector',
+  },
+  {
+    key: 'status',
+    label: 'Status',
+    options: statusOptions,
+    placeholder: 'Select Status',
+  },
+];
+
+// Apply tab + Sector + Status filters
+
+const handleClearFilters = () => {
+  setFilterValues({
+    sector: '',
+    status: '',
+  });
+};
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -688,19 +773,30 @@ const MyProjectsScreen = ({navigation}: any) => {
           <Text style={styles.headerTitle}>MY PROJECTS</Text>
 
           <View style={styles.headerActions}>
-            <TouchableOpacity
-              style={styles.headerButton}
-              onPress={() => {
-                setSelectedTab('All');
-                loadProjects();
-              }}>
-              <RefreshCw size={31} color="#FFFFFF" strokeWidth={2} />
-            </TouchableOpacity>
+  {/* Refresh */}
+  <TouchableOpacity
+    style={styles.headerButton}
+    onPress={() => {
+      setSelectedTab('All');
+      loadProjects();
+    }}>
+    <RefreshCw size={31} color="#FFFFFF" strokeWidth={2} />
+  </TouchableOpacity>
 
-            <TouchableOpacity style={styles.headerButton}>
-              <Filter size={30} color="#FFFFFF" strokeWidth={1.8} />
-            </TouchableOpacity>
-          </View>
+  {/* Create New Project */}
+  <TouchableOpacity
+    style={styles.headerButton}
+    onPress={() => navigation.navigate('NewProject')}>
+    <Plus size={32} color="#FFFFFF" strokeWidth={2} />
+  </TouchableOpacity>
+
+  {/* Filter */}
+  <TouchableOpacity
+  style={styles.headerButton}
+  onPress={() => setShowFilter(true)}>
+  <Filter size={30} color="#FFFFFF" strokeWidth={1.8} />
+</TouchableOpacity>
+</View>
         </View>
 
         {/* Project Tabs */}
@@ -737,8 +833,16 @@ const MyProjectsScreen = ({navigation}: any) => {
           contentContainerStyle={styles.projectList}>
           {filteredProjects.length > 0 ? (
             filteredProjects.map(item => (
-              <ProjectCard key={item.id} item={item} />
-            ))
+  <ProjectCard
+    key={item.id}
+    item={item}
+    onPress={() => {
+      navigation.navigate('ProjectDetails', {
+        projectId: item.id,
+      });
+    }}
+  />
+))
           ) : (
             <Text style={styles.emptyText}>
               No projects available
@@ -760,6 +864,19 @@ const MyProjectsScreen = ({navigation}: any) => {
           }
         }}
       />
+
+      <CommonFilter
+  visible={showFilter}
+  title="Filter"
+  fields={filterFields}
+  values={filterValues}
+  onClear={handleClearFilters}
+  onCancel={() => setShowFilter(false)}
+  onApply={values => {
+    setFilterValues(values);
+    setShowFilter(false);
+  }}
+/>
     </SafeAreaView>
   );
 };

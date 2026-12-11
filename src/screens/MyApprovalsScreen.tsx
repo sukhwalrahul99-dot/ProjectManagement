@@ -101,7 +101,7 @@ const MyApprovalsScreen = () => {
   ) => (
     <View style={styles.infoItem}>
       <View style={styles.infoIcon}>
-        <Icon size={34} color={COLORS.primary} strokeWidth={1.5} />
+        <Icon size={34} color={COLORS.primary}  />
       </View>
 
       <View style={styles.infoTextContainer}>

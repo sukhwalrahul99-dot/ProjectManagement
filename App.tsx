@@ -11,7 +11,12 @@ import MyAssignmentsScreen from './src/screens/MyAssignmentsScreen';
 import MyApprovalsScreen from './src/screens/MyApprovalsScreen';
 import ReportsScreen from './src/screens/ReportsScreen';
 
+import ProjectDetailsScreen from './src/screens/ProjectDetailsScreen';
+
 import {runMigrations} from './src/database/migrations';
+import NewProjectScreen from './src/screens/NewProjectScreen';
+
+
 
 const Stack = createNativeStackNavigator();
 
@@ -40,6 +45,11 @@ const App = () => {
             />
             <Stack.Screen name="MyApprovals" component={MyApprovalsScreen} />
             <Stack.Screen name="Reports" component={ReportsScreen} />
+            <Stack.Screen name="ProjectDetails" component={ProjectDetailsScreen} />
+            <Stack.Screen
+  name="NewProject"
+  component={NewProjectScreen}
+/>
           </Stack.Navigator>
         </NavigationContainer>
       ) : (

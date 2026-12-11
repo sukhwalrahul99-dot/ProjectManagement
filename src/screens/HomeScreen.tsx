@@ -42,6 +42,7 @@ const HomeScreen = () => {
       icon: require('../assets/Reports.png'),
       background: '#FFF7E8',
     },
+   
   ];
 
   // MENU NAVIGATION
@@ -56,7 +57,7 @@ const HomeScreen = () => {
       navigation.navigate('MyAssignments');
     } else if (title === 'Reports') {
       navigation.navigate('Reports');
-    }
+    } 
   };
 
   return (

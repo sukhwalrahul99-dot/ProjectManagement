@@ -22,6 +22,16 @@ import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
 import SPACING from '../theme/spacing';
 
+import {
+  pick,
+  keepLocalCopy,
+  isErrorWithCode,
+  errorCodes,
+} from '@react-native-documents/picker';
+import {Paperclip, X, FileText} from 'lucide-react-native';
+
+import {projectAttachmentService} from '../services/projectAttachmentService';
+
 const PROJECT_TYPE_OPTIONS = [
   {
     label: 'Project1',
@@ -73,10 +83,30 @@ const NewProjectScreen = () => {
     projectScope: '',
     projectImpact: '',
     challenges: '',
+
+   
+importanceCategory: '',
+initiativeDescription: '',
+entity: '',
+departmentManager: '',
+projectSponsor: '',
+pmoProjectManager: '',
+portfolioManager: '',
+aspirationalKPIs: '',
   });
 
 const [expandedDropdown, setExpandedDropdown] =
   useState<string | null>(null);
+
+const [selectedAttachments, setSelectedAttachments] = useState<any[]>([]);
+
+
+const removeAttachment = (uri: string) => {
+  setSelectedAttachments(prev =>
+    prev.filter(item => item.uri !== uri),
+  );
+};
+
 
   const updateField = (key: keyof typeof form, value: string) => {
     setForm(previous => ({
@@ -197,6 +227,65 @@ const renderDropdown = (
     </View>
   );
 
+
+const handlePickAttachments = async () => {
+  try {
+   
+const files = await pick({
+  allowMultiSelection: true,
+});
+
+if (!files || files.length === 0) {
+  return;
+}
+
+const filesToCopy = files.map(file => ({
+  uri: file.uri,
+  fileName: file.name ?? 'attachment',
+})) as [{uri: string; fileName: string}, ...{uri: string; fileName: string}[]];
+
+const localFiles = await keepLocalCopy({
+  files: filesToCopy,
+  destination: 'documentDirectory',
+});
+
+
+    const newFiles = files.map((file, index) => {
+      const localFile = localFiles[index];
+
+      if (!localFile || localFile.status !== 'success') {
+        throw new Error(
+          localFile?.copyError || 'Unable to copy attachment',
+        );
+      }
+
+      return {
+        name: file.name ?? 'attachment',
+        uri: localFile.localUri,
+        type: file.type ?? 'application/octet-stream',
+        size: file.size ?? 0,
+      };
+    });
+
+    setSelectedAttachments(previous => {
+      const existingUris = new Set(previous.map(file => file.uri));
+
+      return [
+        ...previous,
+        ...newFiles.filter(file => !existingUris.has(file.uri)),
+      ];
+    });
+  } catch (error) {
+    if (isErrorWithCode(error) && error.code === errorCodes.OPERATION_CANCELED) {
+      return;
+    }
+
+    console.log('Attachment Picker Error:', error);
+    Alert.alert('Error', 'Unable to select attachments.');
+  }
+};
+
+
   const handleSave = () => {
     if (!form.projectName.trim()) {
       Alert.alert('Required', 'Please enter Project Name.');
@@ -221,6 +310,16 @@ const newProject = {
   planned: 0,
   completion: 0,
 
+  projectCode: form.projectCode,
+  importanceCategory: form.importanceCategory,
+initiativeDescription: form.initiativeDescription,
+entity: form.entity,
+departmentManager: form.departmentManager,
+projectSponsor: form.projectSponsor,
+pmoProjectManager: form.pmoProjectManager,
+portfolioManager: form.portfolioManager,
+aspirationalKPIs: form.aspirationalKPIs,
+
   projectType: form.projectType,
   portfolio: form.portfolio,
   program: form.program,
@@ -241,6 +340,18 @@ const newProject = {
 };
 
 projectService.addProject(newProject);
+
+selectedAttachments.forEach((file, index) => {
+  projectAttachmentService.addAttachment({
+    id: `${Date.now()}_${index}`,
+    projectId: newProject.id,
+    fileName: file.name,
+    fileUri: file.uri,
+    fileType: file.type,
+    fileSize: file.size,
+  });
+});
+
       Alert.alert('Success', 'Project saved successfully.', [
         {
           text: 'OK',
@@ -261,28 +372,35 @@ projectService.addProject(newProject);
       />
 
       <KeyboardAvoidingView
-        style={styles.container}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+  style={styles.container}
+  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+  keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
 
         {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => navigation.goBack()}>
-            <ChevronLeft size={30} color={COLORS.white} />
-          </TouchableOpacity>
+        {/* Fixed Green Header Background */}
+<View style={styles.headerBackground} />
 
-          <Text style={styles.headerTitle}>New Project</Text>
+{/* Fixed Header Content */}
+<View style={styles.headerBar}>
+  <TouchableOpacity
+    style={styles.backButton}
+    onPress={() => navigation.goBack()}>
+    <ChevronLeft size={30} color={COLORS.white} />
+  </TouchableOpacity>
 
-          <View style={styles.headerRight} />
-        </View>
+  <Text style={styles.headerTitle}>New Project</Text>
+
+  <View style={styles.headerRight} />
+</View>
 
         {/* Form */}
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled">
+       <ScrollView
+  style={styles.scrollView}
+  contentContainerStyle={styles.scrollContent}
+  showsVerticalScrollIndicator={false}
+  keyboardShouldPersistTaps="handled"
+  automaticallyAdjustKeyboardInsets
+>
 
           <View style={styles.formCard}>
             <Text style={styles.sectionTitle}>
@@ -322,6 +440,34 @@ projectService.addProject(newProject);
             {renderInput('Entity Type', 'entityType', 'Enter Entity Type')}
 
             {renderInput('Entity Name', 'entityName', 'Enter Entity Name')}
+
+            {renderInput('Importance Category', 'importanceCategory')}
+
+{renderInput(
+  'Initiative Description',
+  'initiativeDescription',
+  'Enter Initiative Description',
+  false,
+  true,
+)}
+
+{renderInput('Entity', 'entity')}
+
+{renderInput('Department Manager', 'departmentManager')}
+
+{renderInput('Project Sponsor', 'projectSponsor')}
+
+{renderInput('PMO Project Manager', 'pmoProjectManager')}
+
+{renderInput('Portfolio Manager', 'portfolioManager')}
+
+{renderInput(
+  'Aspirational KPIs',
+  'aspirationalKPIs',
+  'Enter Aspirational KPIs',
+  false,
+  true,
+)}
 
             <View style={styles.sectionDivider} />
 
@@ -391,6 +537,44 @@ projectService.addProject(newProject);
               true,
             )}
 
+
+<View style={styles.sectionDivider} />
+
+<Text style={styles.sectionTitle}>
+  Project Attachments
+</Text>
+
+<TouchableOpacity
+  style={styles.attachmentButton}
+  onPress={handlePickAttachments}>
+  <Paperclip size={21} color={COLORS.primary} />
+
+  <Text style={styles.attachmentButtonText}>
+    Upload Attachments
+  </Text>
+</TouchableOpacity>
+
+{selectedAttachments.map((file, index) => (
+  <View key={`${file.uri}-${index}`} style={styles.attachmentItem}>
+    <FileText size={23} color={COLORS.primary} />
+
+    <View style={styles.attachmentInfo}>
+      <Text numberOfLines={1} style={styles.attachmentName}>
+        {file.name}
+      </Text>
+
+      <Text style={styles.attachmentSize}>
+        {(file.size / 1024).toFixed(1)} KB
+      </Text>
+    </View>
+
+    <TouchableOpacity onPress={() => removeAttachment(file.uri)}>
+      <X size={21} color={COLORS.danger} />
+    </TouchableOpacity>
+  </View>
+))}
+
+
             {/* Buttons */}
             <View style={styles.buttonRow}>
               <TouchableOpacity
@@ -427,20 +611,28 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
 
-  header: {
-  height: 145,
-  width: '100%',
-  backgroundColor: COLORS.primary,
-  flexDirection: 'row',
-  justifyContent: 'center',
-  alignItems: 'flex-start',
+headerBackground: {
   position: 'absolute',
   top: 0,
   left: 0,
   right: 0,
-  paddingTop: SPACING.lg,
+  height: 145,
+  backgroundColor: COLORS.primary,
   borderBottomLeftRadius: 60,
   zIndex: 0,
+},
+
+headerBar: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  height: 60,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  zIndex: 2,
+  elevation: 3,
 },
 
   backButton: {
@@ -462,22 +654,21 @@ const styles = StyleSheet.create({
   headerRight: {
     width: 40,
   },
+scrollView: {
+  flex: 1,
+  zIndex: 1,
+},
 
-  scrollView: {
-    flex: 1,
-    zIndex: 1,
-  },
-
- scrollContent: {
+scrollContent: {
   paddingHorizontal: SPACING.lg,
   paddingTop: 0,
   paddingBottom: SPACING.xxxl,
 },
 
- formCard: {
+formCard: {
   backgroundColor: COLORS.white,
   marginTop: 85,
-  borderRadius: 22,  
+  borderRadius: 22,
   padding: SPACING.lg,
   elevation: 4,
   shadowColor: '#000000',
@@ -637,4 +828,49 @@ dropdownOptionText: {
   fontSize: TYPOGRAPHY.fontSize.body,
   color: COLORS.textPrimary,
 },
+attachmentButton: {
+  minHeight: 55,
+  borderWidth: 1.5,
+  borderColor: COLORS.primary,
+  borderStyle: 'dashed',
+  borderRadius: 12,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: SPACING.sm,
+  marginBottom: SPACING.md,
+},
+
+attachmentButtonText: {
+  color: COLORS.primary,
+  fontFamily: TYPOGRAPHY.fontFamily.medium,
+  fontSize: TYPOGRAPHY.fontSize.body,
+},
+
+attachmentItem: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  padding: SPACING.md,
+  borderRadius: 10,
+  backgroundColor: '#F0F2F4',
+  marginBottom: SPACING.sm,
+  gap: SPACING.md,
+},
+
+attachmentInfo: {
+  flex: 1,
+},
+
+attachmentName: {
+  color: COLORS.textPrimary,
+  fontSize: TYPOGRAPHY.fontSize.body,
+},
+
+attachmentSize: {
+  color: COLORS.textSecondary,
+  fontSize: TYPOGRAPHY.fontSize.label,
+  marginTop: 3,
+},
+
+
 });

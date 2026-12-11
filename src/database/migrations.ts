@@ -90,4 +90,78 @@ export const runMigrations = () => {
       [3],
     );
   }
+
+  // Migration V4: Add remaining Project fields
+  const v4 = db.execute(
+    'SELECT version FROM schema_migrations WHERE version = ?',
+    [4],
+  );
+
+  if (v4.rows._array.length === 0) {
+    const newColumns = [
+      'project_code TEXT',
+      'importance_category TEXT',
+      'initiative_description TEXT',
+      'entity TEXT',
+      'department_manager TEXT',
+      'project_sponsor TEXT',
+      'pmo_project_manager TEXT',
+      'portfolio_manager TEXT',
+      'aspirational_kpis TEXT',
+    ];
+
+    newColumns.forEach(column => {
+      const columnName = column.trim().split(' ')[0];
+
+      const existingColumns = db.execute(
+        'PRAGMA table_info(projects)',
+      );
+
+      const columnExists = existingColumns.rows._array.some(
+        (row: any) => row.name === columnName,
+      );
+
+      if (!columnExists) {
+        db.execute(`ALTER TABLE projects ADD COLUMN ${column}`);
+      }
+    });
+
+    db.execute(
+      'INSERT INTO schema_migrations (version) VALUES (?)',
+      [4],
+    );
+  }
+
+// Migration V5: Create Project Attachments Table
+const v5 = db.execute(
+  'SELECT version FROM schema_migrations WHERE version = ?',
+  [5],
+);
+
+if (v5.rows._array.length === 0) {
+  db.execute(`
+    CREATE TABLE IF NOT EXISTS project_attachments (
+      id TEXT PRIMARY KEY,
+      project_id TEXT NOT NULL,
+      file_name TEXT NOT NULL,
+      file_uri TEXT NOT NULL,
+      file_type TEXT,
+      file_size INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
+  db.execute(`
+    CREATE INDEX IF NOT EXISTS idx_project_attachments_project_id
+    ON project_attachments(project_id)
+  `);
+
+  db.execute(
+    'INSERT INTO schema_migrations (version) VALUES (?)',
+    [5],
+  );
+}
+
+
+
 };

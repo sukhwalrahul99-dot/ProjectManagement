@@ -18,6 +18,18 @@ export interface Project {
   entityType?: string;
   entityName?: string;
 
+
+projectCode?: string;
+importanceCategory?: string;
+initiativeDescription?: string;
+entity?: string;
+departmentManager?: string;
+projectSponsor?: string;
+pmoProjectManager?: string;
+portfolioManager?: string;
+aspirationalKPIs?: string;
+
+
   startDate?: string;
   finishDate?: string;
   budget?: number;

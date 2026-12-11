@@ -31,6 +31,7 @@ import {
 import {Paperclip, X, FileText} from 'lucide-react-native';
 
 import {projectAttachmentService} from '../services/projectAttachmentService';
+import {DateTimePickerAndroid} from '@react-native-community/datetimepicker';
 
 const PROJECT_TYPE_OPTIONS = [
   {
@@ -206,26 +207,67 @@ const renderDropdown = (
 
 
 
-  const renderDateInput = (
-    label: string,
-    key: keyof typeof form,
-  ) => (
+  
+const renderDateInput = (
+  label: string,
+  key: keyof typeof form,
+) => {
+  const openCalendar = () => {
+    const currentValue = form[key];
+
+    let initialDate = new Date();
+
+    if (currentValue) {
+      const [day, month, year] = currentValue.split('/');
+      const parsedDate = new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day),
+      );
+
+      if (!isNaN(parsedDate.getTime())) {
+        initialDate = parsedDate;
+      }
+    }
+
+    DateTimePickerAndroid.open({
+      value: initialDate,
+      mode: 'date',
+      display: 'calendar',
+      onChange: (event, selectedDate) => {
+        if (event.type === 'set' && selectedDate) {
+          const day = String(selectedDate.getDate()).padStart(2, '0');
+          const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+          const year = selectedDate.getFullYear();
+
+          updateField(key, `${day}/${month}/${year}`);
+        }
+      },
+    });
+  };
+
+  return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
 
-      <View style={styles.dateInput}>
-        <TextInput
-          style={styles.dateTextInput}
-          value={form[key]}
-          onChangeText={value => updateField(key, value)}
-          placeholder="DD/MM/YYYY"
-          placeholderTextColor={COLORS.textSecondary}
-        />
+      <TouchableOpacity
+        style={styles.dateInput}
+        activeOpacity={0.8}
+        onPress={openCalendar}>
 
-        <Calendar size={22} color={COLORS.textSecondary} />
-      </View>
+        <Text
+          style={[
+            styles.dateTextInput,
+            !form[key] && {color: COLORS.textSecondary},
+          ]}>
+          {form[key] || 'DD/MM/YYYY'}
+        </Text>
+
+        <Calendar size={22} color={COLORS.primary} />
+      </TouchableOpacity>
     </View>
   );
+};
 
 
 const handlePickAttachments = async () => {

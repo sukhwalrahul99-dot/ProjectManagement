@@ -41,6 +41,13 @@ const PROJECT_STATUS_OPTIONS = [
   },
 ];
 
+const PROJECT_PHASE_OPTIONS = [
+  {label: 'Initiation', value: 'Initiation'},
+  {label: 'Planning', value: 'Planning'},
+  {label: 'Execution', value: 'Execution'},
+  {label: 'Closing', value: 'Closing'},
+];
+
 const NewProjectScreen = () => {
   const navigation = useNavigation<any>();
 
@@ -117,10 +124,11 @@ const renderDropdown = (
   const isExpanded = expandedDropdown === key;
 
   const options =
-    key === 'projectType'
-      ? PROJECT_TYPE_OPTIONS
-      : PROJECT_STATUS_OPTIONS;
-
+  key === 'projectType'
+    ? PROJECT_TYPE_OPTIONS
+    : key === 'projectStatus'
+    ? PROJECT_STATUS_OPTIONS
+    : PROJECT_PHASE_OPTIONS;
   return (
     <View style={styles.field}>
       <Text style={styles.label}>
@@ -347,7 +355,7 @@ projectService.addProject(newProject);
               'strategicObjective',
             )}
 
-            {renderInput('Project Phase', 'projectPhase')}
+           {renderDropdown('Project Phase', 'projectPhase', true)}
 
             {renderDropdown('Project Status', 'projectStatus', true)}
 
@@ -420,21 +428,20 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    height: 145,
-    width: '100%',
-    backgroundColor: COLORS.primary,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    paddingTop: SPACING.lg,
-    borderBottomLeftRadius: 60,
-    borderBottomRightRadius: 0,
-    zIndex: 0,
-  },
+  height: 145,
+  width: '100%',
+  backgroundColor: COLORS.primary,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'flex-start',
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  paddingTop: SPACING.lg,
+  borderBottomLeftRadius: 60,
+  zIndex: 0,
+},
 
   backButton: {
     position: 'absolute',
@@ -461,27 +468,26 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
 
-  scrollContent: {
-    paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.xl,
-    paddingBottom: SPACING.xxxl,
-  },
+ scrollContent: {
+  paddingHorizontal: SPACING.lg,
+  paddingTop: 0,
+  paddingBottom: SPACING.xxxl,
+},
 
-  formCard: {
-    backgroundColor: COLORS.white,
-    marginTop: 85,
-    borderRadius: 22,
-    padding: SPACING.lg,
-    elevation: 4,
-    shadowColor: '#000000',
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
+ formCard: {
+  backgroundColor: COLORS.white,
+  marginTop: 85,
+  borderRadius: 22,  
+  padding: SPACING.lg,
+  elevation: 4,
+  shadowColor: '#000000',
+  shadowOpacity: 0.08,
+  shadowRadius: 8,
+  shadowOffset: {
+    width: 0,
+    height: 3,
   },
-
+},
   sectionTitle: {
     fontFamily: TYPOGRAPHY.fontFamily.bold,
     fontSize: TYPOGRAPHY.fontSize.title,

@@ -60,3 +60,90 @@ const App = () => {
 };
 
 export default App;
+
+
+
+
+
+
+// import React, {useEffect} from 'react';
+// import {SafeAreaProvider} from 'react-native-safe-area-context';
+// import {NavigationContainer} from '@react-navigation/native';
+// import {createNativeStackNavigator} from '@react-navigation/native-stack';
+
+// import ChangeRequestScreen from './src/screens/ChangeRequestScreen';
+
+// import HomeScreen from './src/screens/HomeScreen';
+// import MyProjectsScreen from './src/screens/MyProjectsScreen';
+// import MyAssignmentsScreen from './src/screens/MyAssignmentsScreen';
+// import MyApprovalsScreen from './src/screens/MyApprovalsScreen';
+// import ReportsScreen from './src/screens/ReportsScreen';
+// import ProjectDetailsScreen from './src/screens/ProjectDetailsScreen';
+// import NewProjectScreen from './src/screens/NewProjectScreen';
+
+// import {runMigrations} from './src/database/migrations';
+
+// const Stack = createNativeStackNavigator();
+
+// const App = () => {
+
+//   useEffect(() => {
+//     try {
+//       runMigrations();
+//       console.log('Database Ready');
+//     } catch (error) {
+//       console.error('Database Migration Error:', error);
+//     }
+//   }, []);
+
+//   return (
+//     <SafeAreaProvider>
+//       <NavigationContainer>
+//         <Stack.Navigator
+//           initialRouteName="ChangeRequest"
+//           screenOptions={{headerShown: false}}>
+
+//           <Stack.Screen
+//             name="ChangeRequest"
+//             component={ChangeRequestScreen}
+//           />
+
+//           <Stack.Screen name="Home" component={HomeScreen} />
+
+//           <Stack.Screen
+//             name="MyProjects"
+//             component={MyProjectsScreen}
+//           />
+
+//           <Stack.Screen
+//             name="MyAssignments"
+//             component={MyAssignmentsScreen}
+//           />
+
+//           <Stack.Screen
+//             name="MyApprovals"
+//             component={MyApprovalsScreen}
+//           />
+
+//           <Stack.Screen
+//             name="Reports"
+//             component={ReportsScreen}
+//           />
+
+//           <Stack.Screen
+//             name="ProjectDetails"
+//             component={ProjectDetailsScreen}
+//           />
+
+//           <Stack.Screen
+//             name="NewProject"
+//             component={NewProjectScreen}
+//           />
+
+//         </Stack.Navigator>
+//       </NavigationContainer>
+//     </SafeAreaProvider>
+//   );
+// };
+
+// export default App;

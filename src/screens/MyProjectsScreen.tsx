@@ -695,6 +695,8 @@ useFocusEffect(
 
   // Filter projects according to selected phase
   // Apply tab + Sector + Status filters
+const isFilterApplied = Object.values(filterValues).some(value => value.trim().length > 0);
+
 const filteredProjects = projects.filter(item => {
   const matchesTab =
     selectedTab === 'All' || item.phase === selectedTab;
@@ -794,7 +796,12 @@ const handleClearFilters = () => {
   <TouchableOpacity
   style={styles.headerButton}
   onPress={() => setShowFilter(true)}>
-  <Filter size={30} color="#FFFFFF" strokeWidth={1.8} />
+  <Filter
+    size={30}
+    color="#FFFFFF"
+    strokeWidth={1.8}
+    fill={isFilterApplied ? '#FFFFFF' : 'none'}
+  />
 </TouchableOpacity>
 </View>
         </View>

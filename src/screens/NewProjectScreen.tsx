@@ -8,9 +8,9 @@ import {
   ScrollView,
   StyleSheet,
   StatusBar,
-  Alert,
   KeyboardAvoidingView,
   Platform,
+  Modal,
 } from 'react-native';
 
 import {useNavigation} from '@react-navigation/native';
@@ -59,6 +59,23 @@ const PROJECT_PHASE_OPTIONS = [
   {label: 'Closing', value: 'Closing'},
 ];
 
+const parseDateValue = (value: string): Date | null => {
+  if (!value.trim()) return null;
+  const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) return null;
+  date.setHours(0, 0, 0, 0);
+  return date;
+};
+
 const NewProjectScreen = () => {
   const navigation = useNavigation<any>();
 
@@ -100,6 +117,19 @@ const [expandedDropdown, setExpandedDropdown] =
   useState<string | null>(null);
 
 const [selectedAttachments, setSelectedAttachments] = useState<any[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [popup, setPopup] = useState<{visible: boolean; title: string; message: string; type: 'error' | 'success'; onClose?: () => void}>({visible: false, title: '', message: '', type: 'error'});
+  const [invalidFields, setInvalidFields] = useState<string[]>([]);
+
+  const showPopup = (title: string, message: string, type: 'error' | 'success' = 'error', onClose?: () => void) => {
+    setPopup({visible: true, title, message, type, onClose});
+  };
+
+  const closePopup = () => {
+    const callback = popup.onClose;
+    setPopup({visible: false, title: '', message: '', type: 'error'});
+    callback?.();
+  };
 
 
 const removeAttachment = (uri: string) => {
@@ -114,6 +144,9 @@ const removeAttachment = (uri: string) => {
       ...previous,
       [key]: value,
     }));
+    if (value.trim()) {
+      setInvalidFields(previous => previous.filter(field => field !== key));
+    }
   };
 
   const renderInput = (
@@ -133,6 +166,7 @@ const removeAttachment = (uri: string) => {
       <TextInput
         style={[
           styles.input,
+          invalidFields.includes(key) && styles.invalidInput,
           multiline && styles.multilineInput,
         ]}
         value={form[key]}
@@ -169,7 +203,7 @@ const renderDropdown = (
 
       <TouchableOpacity
         activeOpacity={0.8}
-        style={styles.dropdown}
+        style={[styles.dropdown, invalidFields.includes(key) && styles.invalidInput]}
         onPress={() =>
           setExpandedDropdown(isExpanded ? null : key)
         }>
@@ -323,86 +357,118 @@ const localFiles = await keepLocalCopy({
     }
 
     console.log('Attachment Picker Error:', error);
-    Alert.alert('Error', 'Unable to select attachments.');
+    showPopup('Attachment Upload Failed', 'We couldn’t upload the selected files. Please try again.');
   }
 };
 
 
   const handleSave = () => {
-    if (!form.projectName.trim()) {
-      Alert.alert('Required', 'Please enter Project Name.');
+    if (isSaving) return;
+
+    // Check all mandatory fields together and highlight every empty field.
+    const mandatoryFields = ['projectName', 'projectCode', 'projectPhase', 'projectStatus'];
+    const emptyMandatoryFields = mandatoryFields.filter(
+      field => !form[field as keyof typeof form].trim(),
+    );
+
+    if (emptyMandatoryFields.length > 0) {
+      setInvalidFields(emptyMandatoryFields);
+      showPopup('Mandatory Alert', 'Please fill all mandatory fields.');
       return;
     }
 
-    if (!form.projectCode.trim()) {
-      Alert.alert('Required', 'Please enter Project Code.');
+    setInvalidFields([]);
+
+    // Format validations
+    if (form.projectName.trim().length < 3) {
+      showPopup('Invalid Project Name', 'Use at least 3 characters for the project name.');
+      return;
+    }
+    if (!/^[A-Za-z0-9_-]{2,30}$/.test(form.projectCode.trim())) {
+      showPopup('Invalid Project Code', 'Use 2–30 characters. Only letters, numbers, hyphens, and underscores are allowed.');
+      return;
+    }
+    // Date validations (dates are optional, but must be valid when entered)
+    const startDate = form.startDate.trim() ? parseDateValue(form.startDate) : null;
+    const finishDate = form.finishDate.trim() ? parseDateValue(form.finishDate) : null;
+
+    if (form.startDate.trim() && !startDate) {
+      showPopup('Invalid Start Date', 'Choose a valid start date in DD/MM/YYYY format.');
+      return;
+    }
+    if (form.finishDate.trim() && !finishDate) {
+      showPopup('Invalid Finish Date', 'Choose a valid finish date in DD/MM/YYYY format.');
+      return;
+    }
+    if (startDate && finishDate && finishDate < startDate) {
+      showPopup('Date Range Not Valid', 'The finish date must be on or after the start date.');
       return;
     }
 
+    // Budget validation
+    const budgetText = form.budget.trim();
+    if (budgetText && (!/^\d+(\.\d{1,2})?$/.test(budgetText) || Number(budgetText) < 0)) {
+      showPopup('Invalid Budget Amount', 'Enter a valid budget amount using numbers only, with up to 2 decimal places.');
+      return;
+    }
+
+    setIsSaving(true);
     try {
-      
-const newProject = {
-  id: Date.now().toString(),
-  name: form.projectName.trim(),
-  owner: form.projectManager.trim(),
-  sector: form.sector.trim(),
-  department: form.department.trim(),
-  phase: form.projectPhase.trim(),
-  status: form.projectStatus.trim() || 'On-going',
-  planned: 0,
-  completion: 0,
+      const projectId = Date.now().toString();
+      const newProject = {
+        id: projectId,
+        name: form.projectName.trim(),
+        owner: form.projectManager.trim(),
+        sector: form.sector.trim(),
+        department: form.department.trim(),
+        phase: form.projectPhase.trim(),
+        status: form.projectStatus.trim(),
+        planned: 0,
+        completion: 0,
+        projectCode: form.projectCode.trim(),
+        importanceCategory: form.importanceCategory.trim(),
+        initiativeDescription: form.initiativeDescription.trim(),
+        entity: form.entity.trim(),
+        departmentManager: form.departmentManager.trim(),
+        projectSponsor: form.projectSponsor.trim(),
+        pmoProjectManager: form.pmoProjectManager.trim(),
+        portfolioManager: form.portfolioManager.trim(),
+        aspirationalKPIs: form.aspirationalKPIs.trim(),
+        projectType: form.projectType.trim(),
+        portfolio: form.portfolio.trim(),
+        program: form.program.trim(),
+        entityType: form.entityType.trim(),
+        entityName: form.entityName.trim(),
+        startDate: form.startDate.trim(),
+        finishDate: form.finishDate.trim(),
+        budget: budgetText ? Number(budgetText) : 0,
+        projectState: form.projectState.trim(),
+        strategicObjective: form.strategicObjective.trim(),
+        topPriority: form.topPriority.trim(),
+        projectScope: form.projectScope.trim(),
+        projectImpact: form.projectImpact.trim(),
+        challenges: form.challenges.trim(),
+      };
 
-  projectCode: form.projectCode,
-  importanceCategory: form.importanceCategory,
-initiativeDescription: form.initiativeDescription,
-entity: form.entity,
-departmentManager: form.departmentManager,
-projectSponsor: form.projectSponsor,
-pmoProjectManager: form.pmoProjectManager,
-portfolioManager: form.portfolioManager,
-aspirationalKPIs: form.aspirationalKPIs,
+      projectService.addProject(newProject);
 
-  projectType: form.projectType,
-  portfolio: form.portfolio,
-  program: form.program,
-  entityType: form.entityType,
-  entityName: form.entityName,
+      selectedAttachments.forEach((file, index) => {
+        projectAttachmentService.addAttachment({
+          id: `${projectId}_${index}`,
+          projectId,
+          fileName: file.name,
+          fileUri: file.uri,
+          fileType: file.type,
+          fileSize: file.size,
+        });
+      });
 
-  startDate: form.startDate,
-  finishDate: form.finishDate,
-  budget: Number(form.budget) || 0,
-
-  projectState: form.projectState,
-  strategicObjective: form.strategicObjective,
-  topPriority: form.topPriority,
-
-  projectScope: form.projectScope,
-  projectImpact: form.projectImpact,
-  challenges: form.challenges,
-};
-
-projectService.addProject(newProject);
-
-selectedAttachments.forEach((file, index) => {
-  projectAttachmentService.addAttachment({
-    id: `${Date.now()}_${index}`,
-    projectId: newProject.id,
-    fileName: file.name,
-    fileUri: file.uri,
-    fileType: file.type,
-    fileSize: file.size,
-  });
-});
-
-      Alert.alert('Success', 'Project saved successfully.', [
-        {
-          text: 'OK',
-          onPress: () => navigation.goBack(),
-        },
-      ]);
+      showPopup('Project Created Successfully', 'Your project details and attachments have been saved.', 'success', () => navigation.goBack());
     } catch (error) {
       console.log('Save Project Error:', error);
-      Alert.alert('Error', 'Unable to save project.');
+      showPopup('Project Could Not Be Saved', 'Something went wrong while saving your project. Please try again.');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -626,16 +692,37 @@ selectedAttachments.forEach((file, index) => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={styles.saveButton}
-                onPress={handleSave}>
+                style={[styles.saveButton, isSaving && {opacity: 0.6}]}
+                onPress={handleSave}
+                disabled={isSaving}>
                 <Text style={styles.saveButtonText}>
-                  Save Project
+                  {isSaving ? 'Saving...' : 'Save Project'}
                 </Text>
               </TouchableOpacity>
             </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <Modal
+        visible={popup.visible}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+        onRequestClose={closePopup}>
+        <View style={styles.popupOverlay}>
+          <View style={styles.popupCard}>
+            <View style={[styles.popupIcon, popup.type === 'success' ? styles.popupSuccessIcon : styles.popupErrorIcon]}>
+              <Text style={styles.popupIconText}>{popup.type === 'success' ? '✓' : '!'}</Text>
+            </View>
+            <Text style={styles.popupTitle}>{popup.title}</Text>
+            <Text style={styles.popupMessage}>{popup.message}</Text>
+            <TouchableOpacity style={styles.popupButton} activeOpacity={0.85} onPress={closePopup}>
+              <Text style={styles.popupButtonText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -755,6 +842,12 @@ formCard: {
     fontFamily: TYPOGRAPHY.fontFamily.regular,
     fontSize: TYPOGRAPHY.fontSize.body,
     color: COLORS.textPrimary,
+  },
+
+  invalidInput: {
+    borderColor: '#DC2626',
+    borderWidth: 1.8,
+    backgroundColor: '#FFF7F7',
   },
 
   multilineInput: {
@@ -914,5 +1007,65 @@ attachmentSize: {
   marginTop: 3,
 },
 
+
+
+  popupOverlay: {
+    flex: 1,
+    width: '100%',
+    backgroundColor: 'rgba(0,0,0,0.48)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 28,
+  },
+  popupCard: {
+    width: '100%',
+    maxWidth: 380,
+    backgroundColor: COLORS.white,
+    borderRadius: 22,
+    paddingHorizontal: 24,
+    paddingTop: 26,
+    paddingBottom: 22,
+    alignItems: 'center',
+    elevation: 12,
+  },
+  popupIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  popupSuccessIcon: {backgroundColor: '#E4F7EF'},
+  popupErrorIcon: {backgroundColor: '#FDECEC'},
+  popupIconText: {fontSize: 32, fontWeight: '700', color: COLORS.primary},
+  popupTitle: {
+    fontFamily: TYPOGRAPHY.fontFamily.bold,
+    fontSize: TYPOGRAPHY.fontSize.title,
+    color: COLORS.textPrimary,
+    textAlign: 'center',
+    marginBottom: 9,
+  },
+  popupMessage: {
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    color: COLORS.textSecondary,
+    lineHeight: 22,
+    textAlign: 'center',
+    marginBottom: 22,
+  },
+  popupButton: {
+    width: '100%',
+    minHeight: 48,
+    borderRadius: 12,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  popupButtonText: {
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    fontSize: TYPOGRAPHY.fontSize.body,
+    color: COLORS.white,
+  },
 
 });

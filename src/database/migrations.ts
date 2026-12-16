@@ -1,6 +1,10 @@
 
 import {db} from './database';
-import {CREATE_TABLES, PROJECT_V2_COLUMNS} from './schema';
+import {
+  CREATE_TABLES,
+  PROJECT_V2_COLUMNS,
+  CREATE_ACTIONS_TABLE,
+} from './schema';
 
 const APPROVAL_COLUMNS = [
   {name: 'api_id', type: 'INTEGER'},
@@ -328,6 +332,20 @@ export const runMigrations = () => {
   console.log('Migration V10 completed');
 
 
+  // V11: Create Actions table
+if (!isMigrationApplied(11)) {
+  db.execute(CREATE_ACTIONS_TABLE, []);
+
+  db.execute(
+    `CREATE INDEX IF NOT EXISTS idx_actions_project_id
+     ON actions(project_id)`,
+    [],
+  );
+
+  recordMigration(11);
+}
+
+console.log('Migration V11 completed');
 
 
 

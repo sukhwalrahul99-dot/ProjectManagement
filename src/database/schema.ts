@@ -1,6 +1,6 @@
 
 export const CREATE_TABLES = [
-  // Users table
+  // V1: Users table
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -9,7 +9,7 @@ export const CREATE_TABLES = [
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
   )`,
 
-  // Projects table
+  // V1: Projects table
   `CREATE TABLE IF NOT EXISTS projects (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -23,7 +23,7 @@ export const CREATE_TABLES = [
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
   )`,
 
-  // Approvals table
+  // V6: Approvals table
   `CREATE TABLE IF NOT EXISTS approvals (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     approval_request_id TEXT NOT NULL,
@@ -42,7 +42,7 @@ export const CREATE_TABLES = [
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
   )`,
 
-  // Risks table
+  // V8: Risks table
   `CREATE TABLE IF NOT EXISTS risks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id TEXT NOT NULL,
@@ -68,7 +68,7 @@ export const CREATE_TABLES = [
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP
   )`,
 
-  // Issues table
+  // V9: Issues table
   `CREATE TABLE IF NOT EXISTS issues (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id TEXT NOT NULL,
@@ -93,7 +93,7 @@ export const CREATE_TABLES = [
   )`,
 ];
 
-// Existing Project V2 columns
+// Project V2 columns ONLY
 export const PROJECT_V2_COLUMNS = [
   'project_type TEXT',
   'portfolio TEXT',
@@ -110,3 +110,26 @@ export const PROJECT_V2_COLUMNS = [
   'project_impact TEXT',
   'challenges TEXT',
 ];
+
+// Actions table - separate SQL
+export const CREATE_ACTIONS_TABLE = `
+  CREATE TABLE IF NOT EXISTS actions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id TEXT NOT NULL,
+    project_name TEXT,
+    title TEXT NOT NULL,
+    project_area TEXT NOT NULL,
+    description TEXT,
+    affected_deliverables TEXT,
+    status TEXT NOT NULL,
+    relevant_decision TEXT,
+    date_raised TEXT,
+    raised_by TEXT,
+    owner TEXT,
+    expected_completion_date TEXT,
+    comments TEXT,
+    new_request_id TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+  )
+`;

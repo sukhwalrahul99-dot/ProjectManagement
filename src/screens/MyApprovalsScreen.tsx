@@ -1,5 +1,6 @@
 
-import React, {useState} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
+
 import {
   View,
   Text,
@@ -18,16 +19,18 @@ import {
   Filter,
   FileText,
   BriefcaseBusiness,
-  ClipboardList,
-  BadgeCheck,
   HandHelping,
   FileCheck,
   CalendarDays,
 } from 'lucide-react-native';
 
 import BottomNavigation from '../components/BottomNavigation';
+
 import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
+
+import {Approval} from '../models/Approval';
+import {approvalService} from '../services/approvalService';
 
 // --------------------------------------------------
 // TABS
@@ -42,41 +45,6 @@ const TABS = [
 type ApprovalType = (typeof TABS)[number];
 
 // --------------------------------------------------
-// APPROVAL DATA
-// Temporary UI data. Replace with API response later.
-// --------------------------------------------------
-
-type Approval = {
-  id: string;
-  approvalRequestId: string;
-  projectName: string;
-  projectPhase: string;
-  approvalType: string;
-  requestedBy: string;
-  requestedDate: string;
-  type: ApprovalType;
-};
-
-const sampleApprovals = [
-  {
-    approvalRequestId: 'PCAR_29',
-    projectName: 'New 309020022d dd',
-    projectPhase: 'Initiation',
-    requestedBy: 'Tarunjeet Kalsi',
-    requestedDate: '26/10/2023',
-  },
-];
-
-const approvalData: Approval[] = TABS.flatMap(type =>
-  sampleApprovals.map((item, index) => ({
-    id: `${type}-${index + 1}`,
-    ...item,
-    approvalType: type,
-    type,
-  })),
-);
-
-// --------------------------------------------------
 // MAIN SCREEN
 // --------------------------------------------------
 
@@ -86,29 +54,63 @@ const MyApprovalsScreen = () => {
   const [activeTab, setActiveTab] =
     useState<ApprovalType>('Project Charter');
 
-  const filteredApprovals = approvalData.filter(
-    item => item.type === activeTab,
-  );
+  const [approvals, setApprovals] = useState<Approval[]>([]);
+
+  const [loading, setLoading] = useState(false);
+
+  // ------------------------------------------------
+  // LOAD APPROVALS FROM SQLITE
+  // ------------------------------------------------
+
+  const loadApprovals = useCallback(() => {
+    try {
+      setLoading(true);
+
+      const data = approvalService.getApprovalsByType(activeTab);
+
+      setApprovals(data);
+
+      console.log('Active Approval Tab:', activeTab);
+      console.log('Approvals Loaded:', data);
+    } catch (error) {
+      console.error('Failed to load approvals:', error);
+
+      setApprovals([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [activeTab]);
+
+  // Load data when the selected tab changes
+  useEffect(() => {
+    loadApprovals();
+  }, [loadApprovals]);
 
   // ------------------------------------------------
   // APPROVAL INFORMATION ITEM
   // ------------------------------------------------
 
   const renderInfo = (
-    Icon: React.ComponentType<{size?: number; color?: string}>,
+    Icon: React.ComponentType<{size?: number; color?: string; strokeWidth?: number}>,
     label: string,
     value: string,
   ) => (
     <View style={styles.infoItem}>
       <View style={styles.infoIcon}>
-        <Icon size={34} color={COLORS.primary}  />
+        <Icon
+          size={34}
+          color={COLORS.primary}
+          strokeWidth={1.5}
+        />
       </View>
 
       <View style={styles.infoTextContainer}>
-        <Text style={styles.infoLabel}>{label}</Text>
+        <Text style={styles.infoLabel}>
+          {label}
+        </Text>
 
         <Text style={styles.infoValue}>
-          {value}
+          {value || '-'}
         </Text>
       </View>
     </View>
@@ -120,7 +122,9 @@ const MyApprovalsScreen = () => {
 
   const renderCard = (item: Approval) => (
     <View key={item.id} style={styles.approvalCard}>
+
       {/* LEFT COLUMN */}
+
       <View style={styles.cardColumn}>
         {renderInfo(
           HandHelping,
@@ -131,36 +135,38 @@ const MyApprovalsScreen = () => {
         {renderInfo(
           FileText,
           'Project Phase',
-          item.projectPhase,
+          item.projectPhase || '-',
         )}
 
         {renderInfo(
           HandHelping,
           'Requested By',
-          item.requestedBy,
+          item.requestedBy || '-',
         )}
       </View>
 
       {/* RIGHT COLUMN */}
+
       <View style={styles.cardColumn}>
         {renderInfo(
           BriefcaseBusiness,
           'Project Name',
-          item.projectName,
+          item.projectName || '-',
         )}
 
         {renderInfo(
           FileCheck,
           'Approval Type',
-          item.approvalType,
+          item.approvalType || '-',
         )}
 
         {renderInfo(
           CalendarDays,
           'Requested Date',
-          item.requestedDate,
+          item.requestedDate || '-',
         )}
       </View>
+
     </View>
   );
 
@@ -176,10 +182,15 @@ const MyApprovalsScreen = () => {
       <StatusBar barStyle="light-content" />
 
       <View style={styles.container}>
+
         {/* HEADER */}
+
         <View style={styles.header}>
+
           {/* TOP BAR */}
+
           <View style={styles.topBar}>
+
             <TouchableOpacity
               style={styles.headerButton}
               activeOpacity={0.7}
@@ -189,6 +200,7 @@ const MyApprovalsScreen = () => {
                 size={27}
                 color={COLORS.white}
               />
+
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>
@@ -196,31 +208,42 @@ const MyApprovalsScreen = () => {
             </Text>
 
             <View style={styles.headerActions}>
+
+              {/* REFRESH BUTTON */}
+
               <TouchableOpacity
                 style={styles.headerButton}
                 activeOpacity={0.7}
-                onPress={() => console.log('Refresh approvals')}>
+                onPress={loadApprovals}>
 
                 <RefreshCw
                   size={25}
                   color={COLORS.white}
                 />
+
               </TouchableOpacity>
+
+              {/* FILTER BUTTON */}
 
               <TouchableOpacity
                 style={styles.headerButton}
                 activeOpacity={0.7}
-                onPress={() => console.log('Open approval filters')}>
+                onPress={() =>
+                  console.log('Open approval filters')
+                }>
 
                 <Filter
                   size={25}
                   color={COLORS.white}
                 />
+
               </TouchableOpacity>
+
             </View>
           </View>
 
           {/* CATEGORY TABS */}
+
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -238,39 +261,63 @@ const MyApprovalsScreen = () => {
                     styles.tabText,
                     activeTab === tab && styles.activeTabText,
                   ]}>
+
                   {tab}
+
                 </Text>
 
                 {activeTab === tab && (
                   <View style={styles.activeUnderline} />
                 )}
+
               </TouchableOpacity>
             ))}
+
           </ScrollView>
+
         </View>
 
         {/* APPROVAL LIST */}
+
         <View style={styles.content}>
+
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scrollContent}>
 
-            {filteredApprovals.length > 0 ? (
-              filteredApprovals.map(renderCard)
+            {loading ? (
+
+              <Text style={styles.emptyText}>
+                Loading approvals...
+              </Text>
+
+            ) : approvals.length > 0 ? (
+
+              approvals.map(renderCard)
+
             ) : (
+
               <Text style={styles.emptyText}>
                 No {activeTab.toLowerCase()} approvals found.
               </Text>
+
             )}
+
           </ScrollView>
+
         </View>
 
         {/* BOTTOM NAVIGATION */}
+
         <BottomNavigation
           activeTab="My Approvals"
-          onTabPress={tab => console.log('Selected tab:', tab)}
+          onTabPress={tab =>
+            console.log('Selected tab:', tab)
+          }
         />
+
       </View>
+
     </SafeAreaView>
   );
 };
@@ -282,6 +329,7 @@ export default MyApprovalsScreen;
 // --------------------------------------------------
 
 const styles = StyleSheet.create({
+
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.primary,
@@ -293,6 +341,7 @@ const styles = StyleSheet.create({
   },
 
   // HEADER
+
   header: {
     height: 230,
     backgroundColor: COLORS.primary,
@@ -330,6 +379,7 @@ const styles = StyleSheet.create({
   },
 
   // TABS
+
   tabsContainer: {
     height: 85,
     alignItems: 'center',
@@ -365,6 +415,7 @@ const styles = StyleSheet.create({
   },
 
   // CONTENT
+
   content: {
     flex: 1,
     marginTop: -35,
@@ -378,6 +429,7 @@ const styles = StyleSheet.create({
   },
 
   // APPROVAL CARD
+
   approvalCard: {
     backgroundColor: COLORS.white,
     borderRadius: 24,
@@ -404,6 +456,7 @@ const styles = StyleSheet.create({
   },
 
   // INFORMATION ITEM
+
   infoItem: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -435,6 +488,7 @@ const styles = StyleSheet.create({
   },
 
   // EMPTY STATE
+
   emptyText: {
     textAlign: 'center',
     color: COLORS.textSecondary,
@@ -442,4 +496,5 @@ const styles = StyleSheet.create({
     marginTop: 60,
     fontFamily: TYPOGRAPHY.fontFamily.regular,
   },
+
 });

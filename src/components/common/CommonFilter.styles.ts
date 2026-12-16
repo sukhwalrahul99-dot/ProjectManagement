@@ -1,4 +1,3 @@
-
 import {StyleSheet} from 'react-native';
 
 import COLORS from '../../theme/colors';
@@ -6,7 +5,6 @@ import TYPOGRAPHY from '../../theme/typography';
 import SPACING from '../../theme/spacing';
 
 const styles = StyleSheet.create({
-  // Background overlay
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.60)',
@@ -15,7 +13,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
   },
 
-  // Filter popup
   container: {
     width: '100%',
     maxHeight: '85%',
@@ -26,7 +23,6 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.lg,
   },
 
-  // Popup title
   title: {
     fontFamily: TYPOGRAPHY.fontFamily.bold,
     fontSize: TYPOGRAPHY.fontSize.heading,
@@ -36,7 +32,6 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xxl,
   },
 
-  // Individual filter field
   fieldContainer: {
     marginBottom: SPACING.xl,
   },
@@ -49,7 +44,6 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
 
-  // Dropdown
   dropdown: {
     minHeight: 58,
     borderWidth: 1.5,
@@ -74,7 +68,6 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
 
-  // Dropdown options
   optionList: {
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -98,7 +91,12 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimary,
   },
 
-  // Bottom action buttons
+  optionRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -120,14 +118,6 @@ const styles = StyleSheet.create({
     fontWeight: TYPOGRAPHY.fontWeight.medium,
     color: COLORS.primary,
   },
-
- 
-
- optionRow: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-},
 });
 
 export default styles;

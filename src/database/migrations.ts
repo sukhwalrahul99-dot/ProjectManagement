@@ -287,4 +287,52 @@ export const runMigrations = () => {
   console.log('Migration V9 completed');
 
   console.log('Database migrations completed');
+
+
+
+
+
+
+  // V10: Create Deliverables table
+  if (!isMigrationApplied(10)) {
+    db.execute(
+      `CREATE TABLE IF NOT EXISTS deliverables (
+        id TEXT PRIMARY KEY NOT NULL,
+        project_id TEXT NOT NULL,
+        project_name TEXT NOT NULL DEFAULT '',
+        title TEXT NOT NULL,
+        start_date TEXT DEFAULT '',
+        description TEXT DEFAULT '',
+        finish_date TEXT DEFAULT '',
+        planned_sign_off TEXT DEFAULT '',
+        actual_sign_off TEXT DEFAULT '',
+        owner TEXT DEFAULT '',
+        project_phase TEXT DEFAULT '',
+        status TEXT DEFAULT '',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (project_id) REFERENCES projects(id)
+      )`,
+      [],
+    );
+
+    db.execute(
+      `CREATE INDEX IF NOT EXISTS idx_deliverables_project_id
+       ON deliverables(project_id)`,
+      [],
+    );
+
+    recordMigration(10);
+  }
+
+  console.log('Migration V10 completed');
+
+
+
+
+
 };
+
+
+
+

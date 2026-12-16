@@ -1,4 +1,3 @@
-
 import React, {useEffect, useState} from 'react';
 
 import {
@@ -17,8 +16,6 @@ import {
 } from 'lucide-react-native';
 
 import COLORS from '../../theme/colors';
-
-
 import styles from './CommonFilter.styles';
 
 export interface FilterOption {
@@ -83,6 +80,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
 
     setSelectedValues(emptyValues);
     setExpandedField(null);
+
     onClear();
   };
 
@@ -112,25 +110,21 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           style={styles.container}
           onPress={event => event.stopPropagation()}>
 
-          <Text style={styles.title}>
-            {title}
-          </Text>
+          <Text style={styles.title}>{title}</Text>
 
           <ScrollView
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled">
 
             {fields.map(field => {
-              const isExpanded =
-                expandedField === field.key;
+              const isExpanded = expandedField === field.key;
 
               const selectedValue =
                 selectedValues[field.key] || '';
 
-              const selectedOption =
-                field.options.find(
-                  option => option.value === selectedValue,
-                );
+              const selectedOption = field.options.find(
+                option => option.value === selectedValue,
+              );
 
               return (
                 <View
@@ -195,9 +189,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                                 )
                               }>
 
-                              <View
-                                style={styles.optionRow}>
-
+                              <View style={styles.optionRow}>
                                 <Text style={styles.optionText}>
                                   {option.label}
                                 </Text>
@@ -229,31 +221,23 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           </ScrollView>
 
           <View style={styles.buttonRow}>
-
             <TouchableOpacity
               style={styles.actionButton}
               onPress={handleClear}>
-              <Text style={styles.actionText}>
-                Clear
-              </Text>
+              <Text style={styles.actionText}>Clear</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.actionButton}
               onPress={handleCancel}>
-              <Text style={styles.actionText}>
-                Cancel
-              </Text>
+              <Text style={styles.actionText}>Cancel</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.actionButton}
               onPress={handleApply}>
-              <Text style={styles.actionText}>
-                Apply
-              </Text>
+              <Text style={styles.actionText}>Apply</Text>
             </TouchableOpacity>
-
           </View>
         </Pressable>
       </Pressable>

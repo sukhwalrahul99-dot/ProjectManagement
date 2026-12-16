@@ -90,7 +90,11 @@ export default App;
 // import ProjectDetailsScreen from './src/screens/ProjectDetailsScreen';
 // import NewProjectScreen from './src/screens/NewProjectScreen';
 
+
+
 // import {runMigrations} from './src/database/migrations';
+// import ProjectCharterScreen from './src/screens/ProjectCharterScreen';
+// import DeliverableDetailScreen from './src/screens/DeliverableDetailScreen';
 
 // const Stack = createNativeStackNavigator();
 
@@ -109,12 +113,12 @@ export default App;
 //     <SafeAreaProvider>
 //       <NavigationContainer>
 //         <Stack.Navigator
-//           initialRouteName="ChangeRequest"
+//           initialRouteName="DeliverableDetailScreen"
 //           screenOptions={{headerShown: false}}>
 
 //           <Stack.Screen
-//             name="ChangeRequest"
-//             component={ChangeRequestScreen}
+//             name="DeliverableDetailScreen"
+//             component={DeliverableDetailScreen}
 //           />
 
 //           <Stack.Screen name="Home" component={HomeScreen} />

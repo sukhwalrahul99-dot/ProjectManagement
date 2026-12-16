@@ -89,7 +89,11 @@ const ProjectCharterScreen = () => {
           item.fullWidth && styles.fullWidthItem,
         ]}>
         <View style={styles.detailIcon}>
-          <ItemIcon size={smallScreen ? 25 : 29} color={COLORS.primary} strokeWidth={1.5} />
+        <ItemIcon
+  size={smallScreen ? 20 : 23}
+  color={COLORS.primary}
+  strokeWidth={1.5}
+/>
         </View>
 
         <View style={styles.detailText}>
@@ -113,7 +117,7 @@ const ProjectCharterScreen = () => {
             <TouchableOpacity
               style={styles.headerButton}
               onPress={() => navigation.goBack()}>
-              <ArrowLeft size={29} color={COLORS.white} />
+        <ArrowLeft size={24} color={COLORS.white} />
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>Project Charter</Text>
@@ -121,7 +125,7 @@ const ProjectCharterScreen = () => {
             <TouchableOpacity
               style={styles.headerButton}
               onPress={() => setActiveTab('Project Summary')}>
-              <RefreshCw size={29} color={COLORS.white} />
+              <RefreshCw size={24} color={COLORS.white} />
             </TouchableOpacity>
           </View>
         </View>
@@ -133,7 +137,7 @@ const ProjectCharterScreen = () => {
           <View style={styles.mainCard}>
             <View style={styles.projectHeader}>
               <View style={styles.projectIcon}>
-                <BriefcaseBusiness size={34} color={COLORS.primary} />
+                <BriefcaseBusiness size={28} color={COLORS.primary} />
               </View>
 
               <View style={styles.projectNameContainer}>
@@ -143,10 +147,10 @@ const ProjectCharterScreen = () => {
 
               <View style={styles.actionIcons}>
                 <View style={styles.blueAction}>
-                  <ClipboardList size={27} color={COLORS.white} />
+                  <ClipboardList size={17} color={COLORS.white} />
                 </View>
                 <View style={styles.goldAction}>
-                  <CircleCheck size={27} color={COLORS.white} />
+                  <CircleCheck size={22} color={COLORS.white} />
                 </View>
               </View>
             </View>

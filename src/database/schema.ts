@@ -109,4 +109,32 @@ export const PROJECT_V2_COLUMNS = [
   'project_scope TEXT',
   'project_impact TEXT',
   'challenges TEXT',
+
+
+    // Actions table
+  `CREATE TABLE IF NOT EXISTS actions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id TEXT NOT NULL,
+    project_name TEXT,
+    title TEXT NOT NULL,
+    project_area TEXT NOT NULL,
+    description TEXT,
+    affected_deliverables TEXT,
+    status TEXT NOT NULL,
+    relevant_decision TEXT,
+    date_raised TEXT,
+    raised_by TEXT,
+    owner TEXT,
+    expected_completion_date TEXT,
+    comments TEXT,
+    new_request_id TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+  )`,
+
+  // Actions index
+  `CREATE INDEX IF NOT EXISTS idx_actions_project_id
+   ON actions(project_id)`,
 ];
+
+

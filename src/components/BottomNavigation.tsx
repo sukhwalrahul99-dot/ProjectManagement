@@ -47,11 +47,8 @@ const BottomNavigation = ({
     <View
       style={[
         styles.container,
-        {
-          paddingBottom: insets.bottom,
-        },
+        {paddingBottom: insets.bottom},
       ]}>
-
       {bottomItems.map(item => {
         const isActive = activeTab === item.title;
 
@@ -62,14 +59,11 @@ const BottomNavigation = ({
             activeOpacity={0.75}
             onPress={() => onTabPress?.(item.title)}>
 
-            {/* ICON CIRCLE */}
-
             <View
               style={[
                 styles.iconCircle,
                 isActive && styles.activeIconCircle,
               ]}>
-
               <Image
                 source={item.icon}
                 style={[
@@ -78,10 +72,7 @@ const BottomNavigation = ({
                 ]}
                 resizeMode="contain"
               />
-
             </View>
-
-            {/* LABEL */}
 
             <Text
               style={[
@@ -91,27 +82,18 @@ const BottomNavigation = ({
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.85}>
-
               {item.title}
-
             </Text>
-
           </TouchableOpacity>
         );
       })}
-
     </View>
   );
 };
 
 export default BottomNavigation;
 
-// ---------------------------------------------
-// STYLES
-// ---------------------------------------------
-
 const styles = StyleSheet.create({
-
   container: {
     width: '100%',
     minHeight: 64,
@@ -165,5 +147,4 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontFamily: TYPOGRAPHY.fontFamily.medium,
   },
-
 });

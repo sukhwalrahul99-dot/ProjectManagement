@@ -413,9 +413,22 @@ const MyAssignmentsScreen = () => {
 
         {/* BOTTOM NAVIGATION */}
         <BottomNavigation
-          activeTab="My Assignments"
-          onTabPress={tab => console.log('Selected tab:', tab)}
-        />
+  activeTab="Home" // Screen ke according change karo
+  onTabPress={tab => {
+    const routes: Record<string, string> = {
+      Home: 'Home',
+      'My Projects': 'MyProjects',
+      'My Approvals': 'MyApprovals',
+      'My Assignments': 'MyAssignments',
+    };
+
+    const routeName = routes[tab];
+
+    if (routeName) {
+      navigation.navigate(routeName);
+    }
+  }}
+/>
       </View>
     </SafeAreaView>
   );

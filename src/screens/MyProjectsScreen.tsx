@@ -860,17 +860,22 @@ const handleClearFilters = () => {
 
       {/* Bottom Navigation */}
       <BottomNavigation
-        activeTab="My Projects"
-        onTabPress={tab => {
-          if (tab === 'Home') {
-            navigation?.navigate?.('Home');
-          } else if (tab === 'My Projects') {
-            navigation?.navigate?.('MyProjects');
-          } else {
-            console.log(tab);
-          }
-        }}
-      />
+  activeTab="Home" // Screen ke according change karo
+  onTabPress={tab => {
+    const routes: Record<string, string> = {
+      Home: 'Home',
+      'My Projects': 'MyProjects',
+      'My Approvals': 'MyApprovals',
+      'My Assignments': 'MyAssignments',
+    };
+
+    const routeName = routes[tab];
+
+    if (routeName) {
+      navigation.navigate(routeName);
+    }
+  }}
+/>
 
       <CommonFilter
   visible={showFilter}

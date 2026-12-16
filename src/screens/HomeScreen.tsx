@@ -126,10 +126,23 @@ const HomeScreen = () => {
         </ScrollView>
 
         {/* BOTTOM NAVIGATION */}
-        <BottomNavigation
-          activeTab="Home"
-          onTabPress={tab => console.log(tab)}
-        />
+       <BottomNavigation
+  activeTab="Home" // Screen ke according change karo
+  onTabPress={tab => {
+    const routes: Record<string, string> = {
+      Home: 'Home',
+      'My Projects': 'MyProjects',
+      'My Approvals': 'MyApprovals',
+      'My Assignments': 'MyAssignments',
+    };
+
+    const routeName = routes[tab];
+
+    if (routeName) {
+      navigation.navigate(routeName);
+    }
+  }}
+/>
       </View>
     </SafeAreaView>
   );

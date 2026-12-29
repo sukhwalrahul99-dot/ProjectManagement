@@ -1,4 +1,4 @@
-package com.projectmanagement
+package com.mvpprojectmanagement
 
 import android.app.Application
 import com.facebook.react.PackageList

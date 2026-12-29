@@ -18,8 +18,10 @@ import COLORS from '../theme/colors';
 import TYPOGRAPHY from '../theme/typography';
 import SPACING from '../theme/spacing';
 
-const HomeScreen = () => {
+const HomeScreen = ({route}: any) => {
   const navigation = useNavigation<any>();
+
+  const userName = route?.params?.userName || 'System Account'; //name
 
   const menuItems = [
     {
@@ -69,23 +71,30 @@ const HomeScreen = () => {
 
       <View style={styles.container}>
         {/* HEADER */}
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>HOME</Text>
+        {/* HEADER */}
+<View style={styles.header}>
+  <Text style={styles.headerTitle}>HOME</Text>
 
-          <View style={styles.accountSection}>
-            <Text style={styles.accountText}>
-              System{'\n'}Account
-            </Text>
+  <View style={styles.accountSection}>
+    <Text
+      style={styles.accountText}
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      minimumFontScale={0.7}
+      ellipsizeMode="tail">
+      {userName}
+    </Text>
 
-            <TouchableOpacity style={styles.moreButton}>
-              <Image
-                source={require('../assets/more.png')}
-                style={styles.moreIcon}
-                resizeMode="contain"
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
+    <TouchableOpacity style={styles.moreButton}>
+      <Image
+        source={require('../assets/more.png')}
+        style={styles.moreIcon}
+        resizeMode="contain"
+      />
+    </TouchableOpacity>
+  </View>
+</View>
+       
 
         {/* MAIN CONTENT */}
         <ScrollView
@@ -167,55 +176,57 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    height: 145,
-    width: '100%',
-    backgroundColor: COLORS.primary,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    position: 'relative',
-    paddingTop: 20,
-    borderBottomLeftRadius: 60,
-    borderBottomRightRadius: 0,
-  },
+  height: 145,
+  width: '100%',
+  backgroundColor: COLORS.primary,
+  alignItems: 'center',
+  position: 'relative',
+  paddingTop: 20,
+  borderBottomLeftRadius: 60,
+  borderBottomRightRadius: 0,
+},
 
-  headerTitle: {
-    color: COLORS.white,
-    fontSize: 24,
-    fontWeight: '500',
-    marginTop: 5,
-  },
+headerTitle: {
+  color: COLORS.white,
+  fontSize: 24,
+  fontWeight: '500',
+  marginTop: 5,
+  textAlign: 'center',
+},
 
-  accountSection: {
-    position: 'absolute',
-    right: 20,
-    top: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+accountSection: {
+  position: 'absolute',
+  right: 12,
+  top: 15,
+  flexDirection: 'row',
+  alignItems: 'center',
+  maxWidth: '48%',
+},
 
-  accountText: {
-    color: COLORS.white,
-    fontSize: 17,
-    lineHeight: 22,
-    marginRight: 12,
-  },
+accountText: {
+  color: COLORS.white,
+  fontSize: 14,
+  lineHeight: 20,
+  marginRight: 5,
+  flexShrink: 1,
+  textAlign: 'right',
+},
 
-  moreButton: {
-    width: 28,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+moreButton: {
+  width: 25,
+  height: 35,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
 
-  moreIcon: {
-    width: 22,
-    height: 22,
-    tintColor: COLORS.white,
-  },
+moreIcon: {
+  width: 20,
+  height: 20,
+  tintColor: COLORS.white,
+},
 
   scrollView: {
-    flex: 1,
+    flex: 1, 
     marginTop: -62,
   },
 

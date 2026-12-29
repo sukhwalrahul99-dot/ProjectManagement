@@ -1,0 +1,768 @@
+version 2
+JvmtiExport can_access_local_variables 0
+JvmtiExport can_hotswap_or_post_breakpoint 0
+JvmtiExport can_post_on_exceptions 0
+# 375 ciObject found
+instanceKlass java/util/concurrent/ThreadPoolExecutor
+ciInstanceKlass java/lang/Cloneable 1 0 7 100 1 100 1 1 1
+instanceKlass org/gradle/internal/logging/events/StyledTextOutputEvent$Span
+instanceKlass org/gradle/internal/logging/events/operations/StyledTextBuildOperationProgressDetails$Span
+instanceKlass org/gradle/internal/operations/logging/StyledTextBuildOperationProgressDetails$Span
+instanceKlass org/gradle/internal/exceptions/CompilationFailedIndicator
+instanceKlass org/gradle/internal/buildevents/ContextAwareExceptionHandler
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter fillInFailureResolution (Lorg/gradle/internal/buildevents/BuildExceptionReporter$FailureDetails;)V 205 <appendix> argL0 ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a2d38
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter addBuildScanMessage (Lorg/gradle/internal/buildevents/BuildExceptionReporter$ContextImpl;)V 1 <appendix> argL0 ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a2b08
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter fillInFailureResolution (Lorg/gradle/internal/buildevents/BuildExceptionReporter$FailureDetails;)V 173 <appendix> member <vmtarget> ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a28d8
+instanceKlass  @cpi org/gradle/internal/buildevents/BuildExceptionReporter 748 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9069e400
+instanceKlass org/gradle/internal/logging/text/AbstractStyledTextOutput$StyleOverrideTextOutput
+instanceKlass org/gradle/internal/logging/text/BufferingStyledTextOutput$ChangeStyleAction
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter fillInFailureResolution (Lorg/gradle/internal/buildevents/BuildExceptionReporter$FailureDetails;)V 118 <appendix> argL0 ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a2148
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter hasProblemReportsWithSolutions (Ljava/util/List;)Z 6 <appendix> argL0 ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a1ef8
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter hasProblemReportsWithSolutions (Lorg/gradle/internal/problems/failure/Failure;)Z 11 <appendix> argL0 ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a1cb8
+instanceKlass org/gradle/api/problems/internal/InternalProblem
+instanceKlass org/gradle/internal/exceptions/NonGradleCause
+instanceKlass  @bci org/gradle/internal/buildevents/BuildExceptionReporter fillInFailureResolution (Lorg/gradle/internal/buildevents/BuildExceptionReporter$FailureDetails;)V 64 <appendix> member <vmtarget> ; # org/gradle/internal/buildevents/BuildExceptionReporter$$Lambda+0x000002bf906a1680
+instanceKlass java/util/stream/DistinctOps
+instanceKlass org/gradle/internal/buildevents/BuildExceptionReporter$ContextImpl
+instanceKlass org/gradle/internal/logging/text/BufferingStyledTextOutput$1
+instanceKlass org/gradle/internal/buildevents/BuildExceptionReporter$FailureDetails
+instanceKlass java/util/stream/Nodes$IntArrayNode
+instanceKlass java/util/stream/Node$Builder$OfInt
+instanceKlass  @bci java/util/stream/IntPipeline toArray ()[I 1 <appendix> argL0 ; # java/util/stream/IntPipeline$$Lambda+0x000002bf902e9310
+instanceKlass java/lang/StringLatin1$CharsSpliterator
+instanceKlass org/gradle/api/problems/internal/ExceptionProblemRegistry$DefaultProblemLocator
+instanceKlass org/gradle/api/problems/internal/DefaultProblemsSummaryProgressDetails
+instanceKlass org/gradle/api/problems/internal/ProblemsSummaryProgressDetails
+instanceKlass org/gradle/problems/internal/impl/DefaultProblemsReportCreator$createReportFile$reportFile$1
+instanceKlass kotlin/text/CharsKt__CharJVMKt
+instanceKlass  @bci org/gradle/problems/internal/services/SummarizerStrategy getCutOffProblems ()Ljava/util/List; 26 <appendix> member <vmtarget> ; # org/gradle/problems/internal/services/SummarizerStrategy$$Lambda+0x000002bf9069b518
+instanceKlass org/gradle/api/problems/internal/ProblemSummaryData
+instanceKlass  @bci org/gradle/problems/internal/services/SummarizerStrategy getCutOffProblems ()Ljava/util/List; 15 <appendix> member <vmtarget> ; # org/gradle/problems/internal/services/SummarizerStrategy$$Lambda+0x000002bf9069b0a0
+instanceKlass  @bci org/gradle/internal/buildtree/ProblemReportingBuildActionRunner reportProblems (Ljava/io/File;)Ljava/util/List; 10 <appendix> member <vmtarget> ; # org/gradle/internal/buildtree/ProblemReportingBuildActionRunner$$Lambda+0x000002bf9069ae78
+instanceKlass org/gradle/problems/buildtree/ProblemReporter$ProblemConsumer
+instanceKlass  @bci org/gradle/api/internal/artifacts/DependencyManagementBuildScopeServices$1 beforeModelDiscarded (Lorg/gradle/api/internal/GradleInternal;Z)V 7 <appendix> argL0 ; # org/gradle/api/internal/artifacts/DependencyManagementBuildScopeServices$1$$Lambda+0x000002bf90677620
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9069e000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9069dc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9069d800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9069d400
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf9069d000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9069cc00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9069c800
+instanceKlass  @bci org/gradle/internal/build/DefaultBuildLifecycleController fireBeforeModelDiscarded (Z)Lorg/gradle/internal/build/ExecutionResult; 18 <appendix> member <vmtarget> ; # org/gradle/internal/build/DefaultBuildLifecycleController$$Lambda+0x000002bf9069aa50
+instanceKlass  @bci org/gradle/internal/model/StateTransitionController transition (Lorg/gradle/internal/model/StateTransitionController$State;Lorg/gradle/internal/model/StateTransitionController$State;Ljava/util/function/Function;)Lorg/gradle/internal/build/ExecutionResult; 8 <appendix> member <vmtarget> ; # org/gradle/internal/model/StateTransitionController$$Lambda+0x000002bf9069a828
+instanceKlass  @bci org/gradle/internal/build/DefaultBuildLifecycleController beforeModelDiscarded (Z)Lorg/gradle/internal/build/ExecutionResult; 12 <appendix> member <vmtarget> ; # org/gradle/internal/build/DefaultBuildLifecycleController$$Lambda+0x000002bf9069a5e0
+instanceKlass  @bci org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor finishBuildTree (Ljava/util/List;)Ljava/lang/RuntimeException; 101 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9069c400
+instanceKlass  @bci org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor finishBuildTree (Ljava/util/List;)Ljava/lang/RuntimeException; 101 <appendix> member <vmtarget> ; # org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor$$Lambda+0x000002bf9069a3a8
+instanceKlass  @cpi org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor 133 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9069c000
+instanceKlass  @bci org/gradle/api/internal/artifacts/ivyservice/WritableArtifactCacheLockingAccessCoordinator <init> (Lorg/gradle/cache/UnscopedCacheBuilderFactory;Lorg/gradle/api/internal/artifacts/ivyservice/ArtifactCacheMetadata;Lorg/gradle/internal/file/FileAccessTimeJournal;Lorg/gradle/internal/versionedcache/UsedGradleVersions;Lorg/gradle/api/internal/cache/CacheConfigurationsInternal;Lorg/gradle/cache/CacheCleanupStrategyFactory;)V 56 <appendix> member <vmtarget> ; # org/gradle/api/internal/artifacts/ivyservice/WritableArtifactCacheLockingAccessCoordinator$$Lambda+0x000002bf906773f8
+instanceKlass org/gradle/cache/internal/CompositeCleanupAction$ScopedCleanupAction
+instanceKlass  @bci org/gradle/api/internal/artifacts/DependencyManagementGradleUserHomeScopeServices$2 buildFinished (Lorg/gradle/BuildResult;)V 7 <appendix> argL0 ; # org/gradle/api/internal/artifacts/DependencyManagementGradleUserHomeScopeServices$2$$Lambda+0x000002bf906771d8
+instanceKlass  @bci org/gradle/internal/build/DefaultBuildLifecycleController lambda$finishBuild$13 (Ljava/lang/Throwable;Lorg/gradle/internal/build/ExecutionResult;)Lorg/gradle/internal/build/ExecutionResult; 65 <appendix> member <vmtarget> ; # org/gradle/internal/build/DefaultBuildLifecycleController$$Lambda+0x000002bf90699f50
+instanceKlass java/time/Clock
+instanceKlass java/time/InstantSource
+instanceKlass java/util/logging/LogRecord
+instanceKlass  @bci java/util/regex/CharPredicates ASCII_SPACE ()Ljava/util/regex/Pattern$BmpCharPredicate; 0 <appendix> argL0 ; # java/util/regex/CharPredicates$$Lambda+0x800000025
+instanceKlass org/codehaus/groovy/runtime/StackTraceUtils
+instanceKlass org/gradle/internal/problems/DefaultProblemDiagnosticsFactory$DefaultProblemDiagnostics
+instanceKlass org/gradle/internal/problems/failure/DefaultFailure
+instanceKlass org/gradle/internal/problems/failure/DefaultFailureFactory$Job$SuppressedAndCauses
+instanceKlass  @bci org/gradle/internal/problems/failure/DefaultFailureFactory$Job <init> (Lorg/gradle/internal/problems/failure/StackTraceClassifier;Lorg/gradle/api/problems/internal/ProblemLocator;Ljava/util/Set;)V 6 <appendix> member <vmtarget> ; # org/gradle/internal/problems/failure/DefaultFailureFactory$Job$$Lambda+0x000002bf906991b0
+instanceKlass org/gradle/api/problems/internal/ProblemLocator$1
+instanceKlass org/gradle/internal/problems/failure/Failure
+instanceKlass org/gradle/internal/problems/failure/DefaultFailureFactory$Job
+instanceKlass java/lang/StackTraceElement$HashedModules
+instanceKlass org/gradle/internal/exceptions/Contextual
+instanceKlass  @bci org/gradle/internal/model/StateTransitionController transition (Ljava/util/List;Lorg/gradle/internal/model/StateTransitionController$State;Ljava/util/function/Function;)Lorg/gradle/internal/build/ExecutionResult; 8 <appendix> member <vmtarget> ; # org/gradle/internal/model/StateTransitionController$$Lambda+0x000002bf90698480
+instanceKlass  @bci org/gradle/internal/build/DefaultBuildLifecycleController finishBuild (Ljava/lang/Throwable;)Lorg/gradle/internal/build/ExecutionResult; 12 <appendix> member <vmtarget> ; # org/gradle/internal/build/DefaultBuildLifecycleController$$Lambda+0x000002bf90698238
+instanceKlass  @bci org/gradle/composite/internal/DefaultIncludedBuildRegistry visitBuilds (Ljava/util/function/Consumer;)V 18 <appendix> argL0 ; # org/gradle/composite/internal/DefaultIncludedBuildRegistry$$Lambda+0x000002bf90676f98
+instanceKlass  @bci org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor finishBuildTree (Ljava/util/List;)Ljava/lang/RuntimeException; 14 <appendix> member <vmtarget> ; # org/gradle/internal/buildtree/DefaultBuildTreeFinishExecutor$$Lambda+0x000002bf90698000
+instanceKlass org/gradle/composite/internal/OperationFiringBuildTreeFinishExecutor$1
+instanceKlass org/gradle/internal/buildtree/BuildTreeWorkController$TaskRunResult
+instanceKlass  @bci org/gradle/cache/internal/InMemoryDecoratedCache get (Ljava/lang/Object;Ljava/util/function/Function;Ljava/lang/Runnable;)Ljava/lang/Object; 96 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf90695c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90695800
+instanceKlass  @bci org/gradle/cache/internal/InMemoryDecoratedCache get (Ljava/lang/Object;Ljava/util/function/Function;Ljava/lang/Runnable;)Ljava/lang/Object; 96 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf90695400
+instanceKlass  @bci org/gradle/cache/internal/InMemoryDecoratedCache get (Ljava/lang/Object;Ljava/util/function/Function;Ljava/lang/Runnable;)Ljava/lang/Object; 96 <appendix> member <vmtarget> ; # org/gradle/cache/internal/InMemoryDecoratedCache$$Lambda+0x000002bf906971e0
+instanceKlass  @cpi org/gradle/cache/internal/InMemoryDecoratedCache 235 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf90695000
+instanceKlass org/gradle/kotlin/dsl/normalization/KotlinDslCompileAvoidanceClasspathHashCache$sam$java_util_function_Supplier$0
+instanceKlass  @bci org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter$fingerprint$1 visitEntry (Lorg/gradle/internal/snapshot/FileSystemLocationSnapshot;)Lorg/gradle/internal/snapshot/SnapshotVisitResult; 74 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter$fingerprint$1$$Lambda+0x000002bf90696d90
+instanceKlass org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter$fingerprint$1
+instanceKlass org/gradle/internal/snapshot/MetadataSnapshot$1
+instanceKlass org/gradle/internal/snapshot/impl/FileSystemSnapshotFilter
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$7
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$6
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$5
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$4
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$3
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$2
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$visitImmutableInputs$1
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$KotlinScriptCompilationAndInstrumentation$Companion
+instanceKlass  @bci org/gradle/kotlin/dsl/execution/Interpreter compile (Lorg/gradle/kotlin/dsl/support/KotlinScriptHost;Lorg/gradle/kotlin/dsl/execution/ProgramId;Ljava/lang/String;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/kotlin/dsl/execution/ProgramKind;Lorg/gradle/kotlin/dsl/execution/ProgramTarget;Lorg/gradle/internal/classpath/ClassPath;Lorg/gradle/internal/classpath/ClassPath;Lorg/gradle/api/internal/file/temp/TemporaryFileProvider;Lorg/gradle/kotlin/dsl/execution/KotlinMetadataCompatibilityChecker;)Ljava/io/File; 35 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/execution/Interpreter$$Lambda+0x000002bf90692c30
+instanceKlass org/gradle/kotlin/dsl/execution/DefaultKotlinMetadataCompatibilityChecker
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90694c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90694800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90694400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90694000
+instanceKlass org/gradle/launcher/daemon/registry/DaemonStopEvent$Serializer
+instanceKlass org/gradle/launcher/daemon/registry/DaemonStopEvent
+instanceKlass org/gradle/kotlin/dsl/support/ProjectExtensionsKt
+instanceKlass org/gradle/cache/internal/DefaultGeneratedGradleJarCache$1
+instanceKlass  @bci org/gradle/api/internal/runtimeshaded/RuntimeShadedJarFactory get (Lorg/gradle/api/internal/runtimeshaded/RuntimeShadedJarType;Ljava/util/Collection;)Ljava/io/File; 11 <appendix> member <vmtarget> ; # org/gradle/api/internal/runtimeshaded/RuntimeShadedJarFactory$$Lambda+0x000002bf90676b18
+instanceKlass org/gradle/internal/classpath/DefaultClassPath$1
+instanceKlass  @bci org/gradle/api/internal/DependencyClassPathProvider initGradleApi ()Lorg/gradle/internal/classpath/ClassPath; 47 <appendix> argL0 ; # org/gradle/api/internal/DependencyClassPathProvider$$Lambda+0x000002bf906918c0
+instanceKlass  @bci org/gradle/api/internal/DependencyClassPathProvider initGradleApi ()Lorg/gradle/internal/classpath/ClassPath; 12 <appendix> member <vmtarget> ; # org/gradle/api/internal/DependencyClassPathProvider$$Lambda+0x000002bf90691658
+instanceKlass  @bci org/gradle/api/internal/artifacts/dependencies/DefaultFileCollectionDependency_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/api/internal/artifacts/dependencies/DefaultFileCollectionDependency_Decorated$$Lambda+0x000002bf90691430
+instanceKlass org/gradle/internal/component/local/model/OpaqueComponentIdentifier
+instanceKlass org/gradle/api/internal/artifacts/dependencies/DefaultFileCollectionDependency
+instanceKlass org/gradle/api/artifacts/FileCollectionDependency
+instanceKlass org/gradle/api/internal/artifacts/dependencies/SelfResolvingDependencyInternal
+instanceKlass org/gradle/api/internal/notations/DependencyClassPathNotationConverter$GeneratedFileCollection
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$compilationClassPathOf$1
+instanceKlass org/gradle/kotlin/dsl/execution/Interpreter$WhenMappings
+instanceKlass kotlin/ranges/RangesKt__RangesKt
+instanceKlass kotlin/io/path/PathsKt__PathReadWriteKt
+instanceKlass org/gradle/kotlin/dsl/execution/ProgramId
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 173 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068f728
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 160 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068f500
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 147 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068f2d8
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 134 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068f0b0
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 121 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068ee88
+instanceKlass kotlin/UnsafeLazyImpl
+instanceKlass org/gradle/kotlin/dsl/support/UnsafeLazyKt
+instanceKlass  @bci org/gradle/kotlin/dsl/support/KotlinScriptHost <init> (Ljava/lang/Object;Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Ljava/nio/file/Path;Lorg/gradle/internal/service/ServiceRegistry;)V 108 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/KotlinScriptHost$$Lambda+0x000002bf9068e828
+instanceKlass org/gradle/kotlin/dsl/support/GradleExtensionsKt
+instanceKlass org/gradle/kotlin/dsl/support/SettingsExtensionsKt
+instanceKlass org/gradle/kotlin/dsl/execution/Interpreter$Host$WhenMappings
+instanceKlass org/gradle/kotlin/dsl/support/KotlinScriptHost
+instanceKlass org/gradle/kotlin/dsl/execution/InterpreterKt
+instanceKlass org/gradle/kotlin/dsl/execution/Interpreter$ProgramHost
+instanceKlass org/gradle/kotlin/dsl/execution/ExecutableProgram$Host
+instanceKlass org/gradle/kotlin/dsl/support/KotlinDslOptionsKt
+instanceKlass org/gradle/kotlin/dsl/support/KotlinCompilerOptions
+instanceKlass org/gradle/kotlin/dsl/support/KotlinCompilerOptionsKt
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$InterpreterHost
+instanceKlass org/gradle/kotlin/dsl/execution/Interpreter$Host
+instanceKlass org/gradle/kotlin/dsl/execution/EvalOptionKt
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinDslProviderModeKt
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptPluginKt
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory create (Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Z)Lorg/gradle/configuration/ScriptPlugin; 38 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf9068cc00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9068c800
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory create (Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Z)Lorg/gradle/configuration/ScriptPlugin; 38 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9068c400
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory create (Lorg/gradle/groovy/scripts/ScriptSource;Lorg/gradle/api/initialization/dsl/ScriptHandler;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Z)Lorg/gradle/configuration/ScriptPlugin; 38 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory$$Lambda+0x000002bf90689740
+instanceKlass  @cpi org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory 66 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9068c000
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptPlugin
+instanceKlass org/gradle/internal/declarativedsl/evaluator/runner/AnalysisStepContext
+instanceKlass org/gradle/internal/declarativedsl/evaluator/runner/StepContext
+instanceKlass org/gradle/internal/declarativedsl/parsing/DefaultLanguageTreeBuilder
+instanceKlass org/gradle/internal/declarativedsl/parsing/LanguageTreeBuilder
+instanceKlass org/gradle/internal/declarativedsl/evaluator/runner/AbstractAnalysisStepRunner
+instanceKlass org/gradle/internal/declarativedsl/evaluator/conversion/AnalysisAndConversionStepRunner
+instanceKlass org/gradle/internal/declarativedsl/evaluator/runner/InterpretationSequenceStepRunner
+instanceKlass org/gradle/internal/declarativedsl/defaults/ProjectFeatureDeclarationsIntegrationKt$projectFeatureRegistryBasedModelDefaultsRegistrar$1
+instanceKlass org/gradle/internal/declarativedsl/evaluator/defaults/ModelDefaultsDefinitionRegistrar
+instanceKlass org/gradle/internal/declarativedsl/defaults/ProjectFeatureDeclarationsIntegrationKt
+instanceKlass org/gradle/internal/declarativedsl/evaluator/defaults/ModelDefaultsDefinitionCollector
+instanceKlass org/gradle/internal/declarativedsl/evaluator/defaults/ApplyModelDefaultsHandler$Companion$DO_NOTHING$1
+instanceKlass org/gradle/internal/declarativedsl/evaluator/defaults/ApplyModelDefaultsHandler$Companion
+instanceKlass org/gradle/internal/declarativedsl/evaluator/defaults/ApplyModelDefaultsHandler
+instanceKlass org/gradle/internal/declarativedsl/evaluator/features/ResolutionResultHandler
+instanceKlass org/gradle/internal/declarativedsl/common/UnsupportedSyntaxFeatureCheck$UnsupportedSyntaxFeature
+instanceKlass org/gradle/internal/declarativedsl/common/UnsupportedSyntaxFeatureCheck
+instanceKlass org/gradle/internal/declarativedsl/evaluator/checks/AccessOnCurrentReceiverCheck$AccessOnCurrentReceiverCheckFeature
+instanceKlass org/gradle/internal/declarativedsl/evaluator/checks/AccessOnCurrentReceiverCheck
+instanceKlass org/gradle/internal/declarativedsl/evaluator/checks/DocumentLowLevelResolutionCheck
+instanceKlass org/gradle/internal/declarativedsl/settings/SettingsBlocksCheck$SettingsBlockCheckFeature
+instanceKlass org/gradle/declarative/dsl/evaluation/InterpretationStepFeature$DocumentChecks
+instanceKlass org/gradle/declarative/dsl/evaluation/InterpretationStepFeature
+instanceKlass org/gradle/internal/declarativedsl/settings/SettingsBlocksCheck
+instanceKlass org/gradle/internal/declarativedsl/evaluator/checks/DocumentCheck
+instanceKlass org/gradle/internal/declarativedsl/evaluator/features/InterpretationStepFeatureHandler
+instanceKlass org/gradle/internal/declarativedsl/interpreter/DefaultDeclarativeKotlinScriptEvaluator
+instanceKlass org/gradle/internal/declarativedsl/interpreter/DeclarativeKotlinScriptEvaluatorKt
+instanceKlass org/gradle/internal/declarativedsl/interpreter/GradleProcessInterpretationSchemaBuilder
+instanceKlass org/gradle/internal/declarativedsl/interpreter/StoringInterpretationSchemaBuilder
+instanceKlass org/gradle/internal/declarativedsl/interpreter/MemoizedInterpretationSchemaBuilder
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator <init> (Lorg/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider;Lorg/gradle/kotlin/dsl/provider/KotlinScriptClassloadingCache;Lorg/gradle/plugin/use/internal/PluginRequestApplicator;Lorg/gradle/kotlin/dsl/provider/PluginRequestsHandler;Lorg/gradle/kotlin/dsl/support/EmbeddedKotlinProvider;Lorg/gradle/kotlin/dsl/provider/ClassPathModeExceptionCollector;Lorg/gradle/kotlin/dsl/provider/KotlinScriptBasePluginsApplicator;Lorg/gradle/groovy/scripts/internal/ScriptSourceHasher;Lorg/gradle/internal/classloader/ClasspathHasher;Lorg/gradle/kotlin/dsl/support/ImplicitImports;Lorg/gradle/internal/logging/progress/ProgressLoggerFactory;Lorg/gradle/internal/operations/BuildOperationRunner;Lorg/gradle/internal/classpath/CachedClasspathTransformer;Lorg/gradle/internal/scripts/ScriptExecutionListener;Lorg/gradle/internal/execution/ExecutionEngine;Lorg/gradle/kotlin/dsl/cache/KotlinDslWorkspaceProvider;Lorg/gradle/api/internal/file/FileCollectionFactory; ; # org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator$$Lambda+0x000002bf9067dc78
+instanceKlass org/gradle/kotlin/dsl/execution/Interpreter
+instanceKlass org/gradle/kotlin/dsl/provider/StandardKotlinScriptEvaluator
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90686000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90685c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90685800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90685400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90685000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90684c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90684800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90684400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90684000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90683c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90683800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90683400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90683000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90682c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90682800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90682400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90682000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90681c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90681800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90681400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90681000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90680c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90680800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90680400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90680000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067bc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067b800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067b400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067b000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067ac00
+instanceKlass  @bci org/gradle/kotlin/dsl/support/ImplicitImports <init> (Lorg/gradle/configuration/ImportsReader;)V 41 <appendix> argL0 ; # org/gradle/kotlin/dsl/support/ImplicitImports$$Lambda+0x000002bf9067d620
+instanceKlass  @bci org/gradle/kotlin/dsl/support/ImplicitImports <init> (Lorg/gradle/configuration/ImportsReader;)V 29 <appendix> argL0 ; # org/gradle/kotlin/dsl/support/ImplicitImports$$Lambda+0x000002bf9067d400
+instanceKlass  @bci org/gradle/kotlin/dsl/support/ImplicitImports <init> (Lorg/gradle/configuration/ImportsReader;)V 17 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/support/ImplicitImports$$Lambda+0x000002bf9067d1d8
+instanceKlass  @bci org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter <init> (Lorg/gradle/kotlin/dsl/normalization/KotlinDslCompileAvoidanceClasspathHashCache;)V 16 <appendix> argL0 ; # org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter$$Lambda+0x000002bf9067cfb8
+instanceKlass org/gradle/kotlin/dsl/normalization/Snapshotter
+instanceKlass org/gradle/kotlin/dsl/normalization/KotlinCompileClasspathFingerprinter
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067a800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067a400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9067a000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90679c00
+instanceKlass org/gradle/groovy/scripts/internal/DefaultScriptSourceHasher
+instanceKlass org/gradle/kotlin/dsl/provider/plugins/DefaultKotlinScriptBasePluginsApplicator
+instanceKlass  @bci org/gradle/kotlin/dsl/support/EmbeddedKotlinProvider <init> ()V 5 <appendix> argL0 ; # org/gradle/kotlin/dsl/support/EmbeddedKotlinProvider$$Lambda+0x000002bf9067c728
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90679800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90679400
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptClassloadingCache$cache$1
+instanceKlass org/gradle/kotlin/dsl/provider/ClassLoaderClassPathCache
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 117 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066bdc8
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 104 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066bba0
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 91 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066b978
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 78 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066b750
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 65 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066b528
+instanceKlass kotlin/SynchronizedLazyImpl
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider <init> (Lorg/gradle/api/internal/classpath/ModuleRegistry;Lorg/gradle/api/internal/ClassPathRegistry;Lorg/gradle/api/internal/initialization/ClassLoaderScope;Lkotlin/jvm/functions/Function0;)V 52 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProvider$$Lambda+0x000002bf9066b0d0
+instanceKlass  @bci org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProviderKt gradleApiJarsProviderFor (Lorg/gradle/api/internal/artifacts/dsl/dependencies/DependencyFactoryInternal;)Lkotlin/jvm/functions/Function0; 7 <appendix> member <vmtarget> ; # org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProviderKt$$Lambda+0x000002bf9066aea8
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptClassPathProviderKt
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90679000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90678c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90678800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90678400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90678000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90673c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90673800
+instanceKlass org/gradle/api/internal/artifacts/DefaultDependencyFactory
+instanceKlass org/gradle/internal/typeconversion/TypeFilteringNotationConverter
+instanceKlass org/gradle/api/internal/notations/DependencyClassPathNotationConverter
+instanceKlass org/gradle/api/internal/notations/DependencyProjectNotationConverter
+instanceKlass org/gradle/api/internal/notations/DependencyFilesNotationConverter
+instanceKlass org/gradle/api/internal/artifacts/dependencies/MinimalExternalModuleDependencyInternal
+instanceKlass org/gradle/api/artifacts/MinimalExternalModuleDependency
+instanceKlass org/gradle/api/internal/notations/DependencyNotationParser$MinimalExternalDependencyNotationConverter
+instanceKlass org/gradle/api/internal/artifacts/dependencies/AbstractModuleDependency
+instanceKlass org/gradle/api/internal/notations/DependencyNotationParser
+instanceKlass org/gradle/api/internal/notations/ProjectDependencyFactory
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90673400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90673000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90672c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90672800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90672400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90672000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90671c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90671800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90671400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90671000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90670c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90670800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90670400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90670000
+instanceKlass org/gradle/api/internal/DependencyClassPathProvider
+instanceKlass kotlin/Unit
+instanceKlass org/gradle/kotlin/dsl/provider/KotlinScriptPluginFactory
+instanceKlass  @bci org/gradle/internal/model/StateTransitionController notInState (Lorg/gradle/internal/model/StateTransitionController$State;Ljava/util/function/Supplier;)Ljava/lang/Object; 7 <appendix> member <vmtarget> ; # org/gradle/internal/model/StateTransitionController$$Lambda+0x000002bf90669b38
+instanceKlass  @bci org/gradle/internal/build/DefaultBuildLifecycleController loadSettings ()V 16 <appendix> member <vmtarget> ; # org/gradle/internal/build/DefaultBuildLifecycleController$$Lambda+0x000002bf90669910
+instanceKlass  @bci org/gradle/internal/watch/vfs/impl/WatchingVirtualFileSystem lambda$registerWatchableHierarchy$4 (Ljava/io/File;Lorg/gradle/internal/snapshot/SnapshotHierarchy;)Lorg/gradle/internal/snapshot/SnapshotHierarchy; 25 <appendix> member <vmtarget> ; # org/gradle/internal/watch/vfs/impl/WatchingVirtualFileSystem$$Lambda+0x000002bf90669428
+instanceKlass  @bci org/gradle/composite/internal/DefaultIncludedBuildRegistry assignPath (Lorg/gradle/internal/build/BuildState;Ljava/lang/String;Ljava/io/File;)Lorg/gradle/util/Path; 50 <appendix> member <vmtarget> ; # org/gradle/composite/internal/DefaultIncludedBuildRegistry$$Lambda+0x000002bf9066ece0
+instanceKlass  @bci org/gradle/composite/internal/DefaultIncludedBuildRegistry assignPath (Lorg/gradle/internal/build/BuildState;Ljava/lang/String;Ljava/io/File;)Lorg/gradle/util/Path; 40 <appendix> member <vmtarget> ; # org/gradle/composite/internal/DefaultIncludedBuildRegistry$$Lambda+0x000002bf9066ea98
+instanceKlass java/util/stream/ReduceOps$2ReducingSink
+instanceKlass  @bci org/gradle/composite/internal/DefaultIncludedBuildRegistry assignPath (Lorg/gradle/internal/build/BuildState;Ljava/lang/String;Ljava/io/File;)Lorg/gradle/util/Path; 25 <appendix> argL0 ; # org/gradle/composite/internal/DefaultIncludedBuildRegistry$$Lambda+0x000002bf9066e850
+instanceKlass  @bci org/gradle/composite/internal/DefaultIncludedBuildRegistry assignPath (Lorg/gradle/internal/build/BuildState;Ljava/lang/String;Ljava/io/File;)Lorg/gradle/util/Path; 15 <appendix> member <vmtarget> ; # org/gradle/composite/internal/DefaultIncludedBuildRegistry$$Lambda+0x000002bf9066e5f8
+instanceKlass  @bci org/gradle/internal/composite/DefaultBuildIncluder getRegisteredPluginBuilds ()Ljava/util/Collection; 10 <appendix> member <vmtarget> ; # org/gradle/internal/composite/DefaultBuildIncluder$$Lambda+0x000002bf906691e0
+instanceKlass  @bci org/gradle/composite/internal/plugins/CompositeBuildPluginResolverContributor$CompositeBuildPluginResolver resolve (Lorg/gradle/plugin/management/internal/PluginRequestInternal;)Lorg/gradle/plugin/use/resolve/internal/PluginResolutionResult; 11 <appendix> member <vmtarget> ; # org/gradle/composite/internal/plugins/CompositeBuildPluginResolverContributor$CompositeBuildPluginResolver$$Lambda+0x000002bf9066e3b0
+instanceKlass org/gradle/plugin/use/resolve/internal/PluginResolutionResult$NotFound
+instanceKlass org/gradle/plugin/use/resolve/internal/PluginResolutionResult
+instanceKlass org/gradle/api/internal/plugins/DefaultPluginRegistry$PluginIdLookupCacheKey
+instanceKlass org/gradle/api/internal/artifacts/dsl/ModuleComponentSelectorParsers$StringConverter
+instanceKlass org/gradle/api/artifacts/component/ModuleComponentSelector
+instanceKlass org/gradle/api/internal/artifacts/dsl/ModuleComponentSelectorParsers
+instanceKlass org/gradle/plugin/management/internal/DefaultPluginResolveDetails
+instanceKlass org/gradle/plugin/management/PluginResolveDetails
+instanceKlass org/gradle/plugin/use/resolve/internal/AlreadyOnClasspathPluginResolver
+instanceKlass org/gradle/plugin/use/resolve/internal/ArtifactRepositoriesPluginResolver
+instanceKlass  @bci org/gradle/plugin/use/internal/PluginResolverFactory addDefaultResolvers (Lorg/gradle/plugin/use/resolve/internal/PluginArtifactRepositories;Ljava/util/List;)V 55 <appendix> member <vmtarget> ; # org/gradle/plugin/use/internal/PluginResolverFactory$$Lambda+0x000002bf9066c690
+instanceKlass org/gradle/plugin/use/resolve/internal/CorePluginResolver
+instanceKlass org/gradle/plugin/use/resolve/internal/NoopPluginResolver
+instanceKlass org/gradle/plugin/use/resolve/internal/CompositePluginResolver
+instanceKlass org/gradle/api/internal/plugins/ClassloaderBackedPluginDescriptorLocator
+instanceKlass org/gradle/plugin/use/internal/DefaultPluginRequestApplicator$CollectingPluginRequestResolutionVisitor
+instanceKlass org/gradle/api/internal/DefaultNamedDomainObjectCollection$ObjectBackedElementInfo
+instanceKlass org/gradle/api/internal/DefaultNamedDomainObjectCollection$ElementInfo
+instanceKlass it/unimi/dsi/fastutil/ints/IntCollections$UnmodifiableCollection
+instanceKlass it/unimi/dsi/fastutil/ints/IntArrays$ArrayHashStrategy
+instanceKlass it/unimi/dsi/fastutil/ints/IntArrays$Segment
+instanceKlass it/unimi/dsi/fastutil/Hash$Strategy
+instanceKlass it/unimi/dsi/fastutil/ints/IntArrays
+instanceKlass it/unimi/dsi/fastutil/ints/IntSpliterator
+instanceKlass it/unimi/dsi/fastutil/ints/IntBidirectionalIterator
+instanceKlass it/unimi/dsi/fastutil/ints/IntIterator
+instanceKlass java/util/PrimitiveIterator$OfInt
+instanceKlass java/util/PrimitiveIterator
+instanceKlass it/unimi/dsi/fastutil/ints/IntSets
+instanceKlass org/gradle/api/internal/provider/Collectors$SingleElement
+instanceKlass it/unimi/dsi/fastutil/ints/IntSet
+instanceKlass org/gradle/api/internal/provider/Collectors$TypedCollector
+instanceKlass org/gradle/api/internal/provider/Collectors$ProvidedCollector
+instanceKlass  @bci org/gradle/api/internal/artifacts/repositories/DefaultBaseRepositoryFactory createGradlePluginPortal ()Lorg/gradle/api/artifacts/repositories/ArtifactRepository; 29 <appendix> argL0 ; # org/gradle/api/internal/artifacts/repositories/DefaultBaseRepositoryFactory$$Lambda+0x000002bf9065ba28
+instanceKlass org/gradle/api/internal/DelegatingDomainObjectSet
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90662400
+instanceKlass  @bci org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache unreflect (Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle; 127 <appendix> argL0 ; # org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache$$Lambda+0x000002bf90656fc8
+instanceKlass  @bci org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache getMethod (Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method; 43 <appendix> member <vmtarget> ; # org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache$$Lambda+0x000002bf90656d80
+instanceKlass org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache$GetMethodKey
+instanceKlass org/gradle/internal/instantiation/managed/ManagedObjectCreator
+instanceKlass org/gradle/api/internal/file/collections/MinimalFileSet
+instanceKlass org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry$ReflectionCache
+instanceKlass org/gradle/internal/instantiation/managed/DefaultManagedObjectRegistry
+instanceKlass  @bci org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository_Decorated$$Lambda+0x000002bf9065b800
+instanceKlass  @bci org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository <init> (Lorg/gradle/api/Transformer;Lorg/gradle/api/internal/file/FileResolver;Lorg/gradle/api/internal/artifacts/repositories/transport/RepositoryTransportFactory;Lorg/gradle/internal/resource/local/LocallyAvailableResourceFinder;Lorg/gradle/internal/instantiation/InstantiatorFactory;Lorg/gradle/internal/resource/local/FileStore;Lorg/gradle/api/internal/artifacts/ivyservice/ivyresolve/parser/MetaDataParser;Lorg/gradle/api/internal/artifacts/ivyservice/ivyresolve/parser/GradleModuleMetadataParser;Lorg/gradle/api/artifacts/repositories/AuthenticationContainer;Lorg/gradle/internal/resource/local/FileStore;Lorg/gradle/internal/resource/local/FileResourceRepository;Lorg/gradle/api/internal/artifacts/repositories/metadata/MavenMutableModuleMetadataFactory;Lorg/gradle/internal/isolation/IsolatableFactory;Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/internal/artifacts/repositories/DefaultUrlArtifactRepository$Factory;Lorg/gra ; # org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository$$Lambda+0x000002bf9065b358
+instanceKlass  @bci org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository createRepositoryDescriptor (Lorg/gradle/api/internal/artifacts/ivyservice/ivyresolve/strategy/VersionParser;)Lorg/gradle/api/internal/artifacts/repositories/RepositoryContentDescriptorInternal; 5 <appendix> member <vmtarget> ; # org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository$$Lambda+0x000002bf9065b130
+instanceKlass org/gradle/api/internal/artifacts/repositories/DefaultRepositoryContentDescriptor
+instanceKlass org/gradle/api/artifacts/repositories/MavenRepositoryContentDescriptor
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90662000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90661c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90661800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90661400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90661000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90660c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90660800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90660400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90660000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065fc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065f800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065f400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065f000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065ec00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065e800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065e400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065e000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065dc00
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf9065d800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9065d400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9065d000
+instanceKlass  @bci org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository <clinit> ()V 0 <appendix> argL0 ; # org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository$$Lambda+0x000002bf9065a710
+instanceKlass  @bci org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$ClassBuilderImpl applyReadOnlyManagedStateToGetter (Lorg/gradle/internal/instantiation/generator/AbstractClassGenerator$PropertyMetadata;Ljava/lang/reflect/Method;Z)V 53 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf9065cc00
+instanceKlass  @bci org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$ClassBuilderImpl applyReadOnlyManagedStateToGetter (Lorg/gradle/internal/instantiation/generator/AbstractClassGenerator$PropertyMetadata;Ljava/lang/reflect/Method;Z)V 53 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9065c800
+instanceKlass  @bci org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$ClassBuilderImpl applyReadOnlyManagedStateToGetter (Lorg/gradle/internal/instantiation/generator/AbstractClassGenerator$PropertyMetadata;Ljava/lang/reflect/Method;Z)V 53 <appendix> member <vmtarget> ; # org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$ClassBuilderImpl$$Lambda+0x000002bf90655738
+instanceKlass  @cpi org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$ClassBuilderImpl 1691 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf9065c400
+instanceKlass org/gradle/internal/instantiation/generator/AsmBackedClassGenerator$AttachedProperty
+instanceKlass org/gradle/declarative/dsl/model/annotations/VisibleInDefinition
+instanceKlass org/gradle/api/SupportsKotlinAssignmentOverloading
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9065c000
+instanceKlass org/gradle/api/internal/artifacts/repositories/ArtifactResolutionDetails
+instanceKlass org/gradle/internal/resolve/caching/ImplicitInputsCapturingInstantiator
+instanceKlass org/gradle/api/internal/artifacts/repositories/AuthenticationSupporter
+instanceKlass org/gradle/api/artifacts/repositories/PasswordCredentials
+instanceKlass org/gradle/api/credentials/PasswordCredentials
+instanceKlass org/gradle/api/credentials/Credentials
+instanceKlass org/gradle/api/internal/artifacts/repositories/DefaultMavenArtifactRepository$MavenMetadataSources
+instanceKlass org/gradle/api/internal/artifacts/repositories/DefaultUrlArtifactRepository
+instanceKlass org/gradle/api/internal/artifacts/repositories/metadata/DefaultMavenPomMetadataSource$MavenMetadataValidator
+instanceKlass org/gradle/api/internal/artifacts/repositories/metadata/AbstractRepositoryMetadataSource
+instanceKlass org/gradle/api/internal/artifacts/repositories/maven/MavenMetadataLoader
+instanceKlass org/gradle/api/internal/artifacts/repositories/resolver/ExternalResourceResolver
+instanceKlass org/gradle/api/internal/artifacts/repositories/resolver/ExternalResourceArtifactResolver
+instanceKlass org/gradle/api/internal/artifacts/repositories/descriptor/RepositoryDescriptor
+instanceKlass org/gradle/api/internal/artifacts/repositories/metadata/ImmutableMetadataSources
+instanceKlass org/gradle/api/internal/artifacts/repositories/metadata/MetadataSource
+instanceKlass org/gradle/api/artifacts/repositories/MavenArtifactRepository$MetadataSources
+instanceKlass org/gradle/api/internal/artifacts/ivyservice/ivyresolve/ConfiguredModuleComponentRepository
+instanceKlass org/gradle/api/internal/artifacts/repositories/metadata/MetadataArtifactProvider
+instanceKlass org/gradle/api/artifacts/repositories/RepositoryResourceAccessor
+instanceKlass org/gradle/api/internal/artifacts/repositories/RepositoryContentDescriptorInternal
+instanceKlass org/gradle/api/internal/DefaultPolymorphicDomainObjectContainer$2
+instanceKlass  @bci org/gradle/internal/authentication/DefaultAuthenticationContainer_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/internal/authentication/DefaultAuthenticationContainer_Decorated$$Lambda+0x000002bf90653e30
+instanceKlass org/gradle/api/internal/DefaultPolymorphicNamedEntityInstantiator
+instanceKlass org/gradle/api/internal/PolymorphicNamedEntityInstantiator
+instanceKlass org/gradle/model/internal/core/NamedEntityInstantiator
+instanceKlass org/gradle/api/internal/artifacts/repositories/AbstractArtifactRepository
+instanceKlass org/gradle/api/internal/artifacts/repositories/ContentFilteringRepository
+instanceKlass org/gradle/api/internal/artifacts/repositories/ArtifactRepositoryInternal
+instanceKlass org/gradle/internal/artifacts/repositories/AuthenticationSupportedInternal
+instanceKlass org/gradle/api/internal/artifacts/repositories/ResolutionAwareRepository
+instanceKlass org/gradle/api/internal/artifacts/repositories/DefaultBaseRepositoryFactory$NamedMavenRepositoryDescriber
+instanceKlass org/gradle/api/internal/DefaultDomainObjectCollection$IteratorImpl
+instanceKlass org/gradle/api/internal/DefaultCollectionCallbackActionDecorator$BuildOperationEmittingAction
+instanceKlass org/gradle/internal/locking/NoOpDependencyLockingProvider
+instanceKlass org/gradle/plugin/use/internal/DefaultPluginArtifactRepositories
+instanceKlass  @bci org/gradle/plugin/management/internal/argumentloaded/ArgumentSourcedPluginHandler getArgumentSourcedPlugins ()Lorg/gradle/plugin/management/internal/PluginRequests; 12 <appendix> member <vmtarget> ; # org/gradle/plugin/management/internal/argumentloaded/ArgumentSourcedPluginHandler$$Lambda+0x000002bf9064c9a0
+instanceKlass  @bci org/gradle/plugin/management/internal/autoapply/CompositeAutoAppliedPluginRegistry getAutoAppliedPlugins (Lorg/gradle/api/initialization/Settings;)Lorg/gradle/plugin/management/internal/PluginRequests; 23 <appendix> argL0 ; # org/gradle/plugin/management/internal/autoapply/CompositeAutoAppliedPluginRegistry$$Lambda+0x000002bf9055f700
+instanceKlass  @bci org/gradle/plugin/management/internal/autoapply/CompositeAutoAppliedPluginRegistry getAutoAppliedPlugins (Lorg/gradle/api/initialization/Settings;)Lorg/gradle/plugin/management/internal/PluginRequests; 10 <appendix> member <vmtarget> ; # org/gradle/plugin/management/internal/autoapply/CompositeAutoAppliedPluginRegistry$$Lambda+0x000002bf9055f4b8
+instanceKlass org/gradle/plugin/management/internal/SingletonPluginRequests
+instanceKlass  @bci java/util/stream/Collectors lambda$groupingBy$53 (Ljava/util/function/Function;Ljava/util/function/Supplier;Ljava/util/function/BiConsumer;Ljava/util/Map;Ljava/lang/Object;)V 20 <appendix> member <vmtarget> ; # java/util/stream/Collectors$$Lambda+0x000002bf902e6a80
+instanceKlass  @bci java/util/stream/Collectors mapMerger (Ljava/util/function/BinaryOperator;)Ljava/util/function/BinaryOperator; 1 <appendix> member <vmtarget> ; # java/util/stream/Collectors$$Lambda+0x000002bf902e6830
+instanceKlass  @bci java/util/stream/Collectors groupingBy (Ljava/util/function/Function;Ljava/util/function/Supplier;Ljava/util/stream/Collector;)Ljava/util/stream/Collector; 19 <appendix> member <vmtarget> ; # java/util/stream/Collectors$$Lambda+0x000002bf902e65f8
+instanceKlass  @cpi java/util/stream/Collectors 1299 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf90649000
+instanceKlass  @bci java/util/stream/Collectors groupingBy (Ljava/util/function/Function;Ljava/util/stream/Collector;)Ljava/util/stream/Collector; 1 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x000002bf902e63d8
+instanceKlass  @bci org/gradle/plugin/use/internal/PluginRequestCollector listPluginRequests ()Ljava/util/List; 20 <appendix> argL0 ; # org/gradle/plugin/use/internal/PluginRequestCollector$$Lambda+0x000002bf9064c4d8
+instanceKlass org/gradle/plugin/management/internal/DefaultPluginRequest
+instanceKlass  @bci org/gradle/plugin/use/internal/PluginRequestCollector listPluginRequests ()Ljava/util/List; 5 <appendix> member <vmtarget> ; # org/gradle/plugin/use/internal/PluginRequestCollector$$Lambda+0x000002bf9063fae0
+instanceKlass org/gradle/api/internal/plugins/ProjectFeatureDeclarationPluginTarget
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90648c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90648800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90648400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90648000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90647c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90647800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90647400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90647000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90646c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90646800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90646400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90646000
+instanceKlass java/util/DualPivotQuicksort
+instanceKlass org/gradle/plugin/use/internal/DefaultPluginId
+instanceKlass com/google/common/base/Platform$JdkPatternCompiler
+instanceKlass com/google/common/base/PatternCompiler
+instanceKlass com/google/common/base/Platform
+instanceKlass com/google/common/base/Strings
+instanceKlass org/gradle/plugin/use/internal/PluginRequestCollector$PluginDependencySpecImpl
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90645c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90645800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90645400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90645000
+instanceKlass org/gradle/plugin/use/PluginDependency
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90644c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90644800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90644400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90644000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90643c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90643800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90643400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90643000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90642c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90642800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90642400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90642000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90641c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90641800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90641400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90641000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90640c00
+instanceKlass  @bci settings_erj6cneoj7fcbsct43pnghjp2$_run_closure2 doCall$original (Ljava/lang/Object;)Ljava/lang/Object; 4 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf90640800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90640400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90640000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063dc00
+instanceKlass org/gradle/plugin/use/internal/PluginRequestCollector$PluginDependenciesSpecImpl
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063d800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063d400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063d000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063cc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063c800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063c400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063c000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063bc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063b800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9063b400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063b000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063ac00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063a800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9063a400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9063a000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90639c00
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf90639800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90639400
+instanceKlass org/codehaus/groovy/runtime/metaclass/MetaMethodIndex$CacheEntry
+instanceKlass  @bci settings_erj6cneoj7fcbsct43pnghjp2 run ()Ljava/lang/Object; 27 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf90639000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90638c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90638800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90638400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90638000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90632400
+instanceKlass  @bci org/gradle/internal/classpath/DefaultInstrumentedClosuresTracker leaveClosure (Lorg/gradle/internal/classpath/InstrumentableClosure;)V 5 <appendix> argL0 ; # org/gradle/internal/classpath/DefaultInstrumentedClosuresTracker$$Lambda+0x000002bf90632a28
+instanceKlass  @bci org/gradle/internal/composite/DefaultConfigurableIncludedPluginBuild_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/internal/composite/DefaultConfigurableIncludedPluginBuild_Decorated$$Lambda+0x000002bf90632800
+instanceKlass org/gradle/api/tasks/TaskReference
+instanceKlass org/gradle/internal/composite/DefaultConfigurableIncludedPluginBuild
+instanceKlass org/gradle/api/initialization/ConfigurableIncludedPluginBuild
+instanceKlass org/codehaus/groovy/vmplugin/v8/TypeHelper
+instanceKlass groovy/lang/AdaptingMetaClass
+instanceKlass  @bci org/gradle/internal/classpath/DefaultInstrumentedClosuresTracker enterClosure (Lorg/gradle/internal/classpath/InstrumentableClosure;)V 6 <appendix> argL0 ; # org/gradle/internal/classpath/DefaultInstrumentedClosuresTracker$$Lambda+0x000002bf906375c8
+instanceKlass it/unimi/dsi/fastutil/ints/IntBinaryOperator
+instanceKlass it/unimi/dsi/fastutil/objects/Object2IntMap$FastEntrySet
+instanceKlass it/unimi/dsi/fastutil/objects/AbstractObject2IntFunction
+instanceKlass  @bci org/gradle/internal/classpath/InstrumentedClosuresHelper <clinit> ()V 4 <appendix> argL0 ; # org/gradle/internal/classpath/InstrumentedClosuresHelper$$Lambda+0x000002bf90635950
+instanceKlass it/unimi/dsi/fastutil/objects/Object2IntMap
+instanceKlass it/unimi/dsi/fastutil/objects/Object2IntFunction
+instanceKlass org/gradle/internal/classpath/DefaultInstrumentedClosuresTracker
+instanceKlass org/gradle/internal/classpath/PerThreadInstrumentedClosuresTracker
+instanceKlass org/gradle/internal/classpath/InstrumentedClosuresTracker
+instanceKlass org/gradle/internal/classpath/InstrumentedClosuresHelper
+instanceKlass org/gradle/util/internal/ClosureBackedAction
+instanceKlass  @bci org/gradle/plugin/management/internal/DefaultPluginManagementSpec_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/plugin/management/internal/DefaultPluginManagementSpec_Decorated$$Lambda+0x000002bf9055f290
+instanceKlass org/gradle/plugin/use/PluginDependencySpec
+instanceKlass org/gradle/plugin/management/internal/DefaultPluginManagementSpec$PluginDependenciesSpecImpl
+instanceKlass org/gradle/plugin/use/PluginDependenciesSpec
+instanceKlass org/gradle/plugin/management/internal/DefaultPluginManagementSpec
+instanceKlass org/gradle/plugin/management/internal/PluginManagementSpecInternal
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90632000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90631c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90631800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90631400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90631000
+instanceKlass org/gradle/api/initialization/ConfigurableIncludedBuild
+instanceKlass org/gradle/plugin/use/internal/PluginRequestCollector
+instanceKlass org/gradle/internal/snapshot/SearchUtil
+instanceKlass  @bci org/gradle/internal/snapshot/AbstractListChildMap findChildIndexWithCommonPrefix (Lorg/gradle/internal/snapshot/VfsRelativePath;Lorg/gradle/internal/snapshot/CaseSensitivity;)I 6 <appendix> member <vmtarget> ; # org/gradle/internal/snapshot/AbstractListChildMap$$Lambda+0x000002bf9062b7e0
+instanceKlass java/util/IdentityHashMap$IdentityHashMapIterator
+instanceKlass org/gradle/launcher/daemon/registry/DaemonInfo$1
+instanceKlass org/gradle/api/internal/cache/CacheDirUtil
+instanceKlass  @bci org/gradle/api/internal/provider/AbstractProperty beforeRead (Lorg/gradle/internal/evaluation/EvaluationScopeContext;Lorg/gradle/internal/state/ModelObject;Lorg/gradle/api/internal/provider/ValueSupplier$ValueConsumer;)V 12 <appendix> member <vmtarget> ; # org/gradle/api/internal/provider/AbstractProperty$$Lambda+0x000002bf9062a248
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceArrayList <clinit> ()V 26 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceArrayList$$Lambda+0x000002bf9062a000
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceArrayList <clinit> ()V 21 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceArrayList$$Lambda+0x000002bf9062fc48
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceArrayList <clinit> ()V 16 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceArrayList$$Lambda+0x000002bf9062fa28
+instanceKlass it/unimi/dsi/fastutil/objects/ObjectListIterator
+instanceKlass it/unimi/dsi/fastutil/objects/ObjectBidirectionalIterator
+instanceKlass it/unimi/dsi/fastutil/BidirectionalIterator
+instanceKlass it/unimi/dsi/fastutil/Stack
+instanceKlass it/unimi/dsi/fastutil/objects/ReferenceList
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet <clinit> ()V 10 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet$$Lambda+0x000002bf9062db90
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet <clinit> ()V 5 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet$$Lambda+0x000002bf9062d960
+instanceKlass  @bci it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet <clinit> ()V 0 <appendix> argL0 ; # it/unimi/dsi/fastutil/objects/ReferenceOpenHashSet$$Lambda+0x000002bf9062d740
+instanceKlass it/unimi/dsi/fastutil/objects/ObjectSpliterator
+instanceKlass it/unimi/dsi/fastutil/objects/ObjectIterator
+instanceKlass it/unimi/dsi/fastutil/objects/ReferenceSet
+instanceKlass it/unimi/dsi/fastutil/objects/ReferenceCollection
+instanceKlass  @bci org/gradle/internal/evaluation/EvaluationContext <init> ()V 6 <appendix> member <vmtarget> ; # org/gradle/internal/evaluation/EvaluationContext$$Lambda+0x000002bf90627b28
+instanceKlass org/gradle/internal/evaluation/EvaluationContext$PerThreadContext
+instanceKlass org/gradle/internal/evaluation/EvaluationScopeContext
+instanceKlass org/gradle/internal/evaluation/EvaluationContext
+instanceKlass  @bci org/gradle/api/internal/cache/DefaultCacheConfigurations$ContextualErrorMessageProperty set (Lorg/gradle/api/provider/Provider;)V 3 <appendix> member <vmtarget> ; # org/gradle/api/internal/cache/DefaultCacheConfigurations$ContextualErrorMessageProperty$$Lambda+0x000002bf906272a0
+instanceKlass  @bci org/gradle/api/internal/cache/DefaultCacheConfigurations$ContextualErrorMessageProperty value (Lorg/gradle/api/provider/Provider;)Lorg/gradle/api/internal/cache/DefaultCacheConfigurations$ContextualErrorMessageProperty; 3 <appendix> member <vmtarget> ; # org/gradle/api/internal/cache/DefaultCacheConfigurations$ContextualErrorMessageProperty$$Lambda+0x000002bf90627078
+instanceKlass  @bci org/gradle/internal/event/DefaultListenerManager$ExclusiveEventBroadcast doRemove (Lorg/gradle/internal/event/DefaultListenerManager$ListenerDetails;)V 3 <appendix> member <vmtarget> ; # org/gradle/internal/event/DefaultListenerManager$ExclusiveEventBroadcast$$Lambda+0x000002bf90626e50
+instanceKlass org/gradle/internal/event/BroadcastDispatch$ActionInvocationHandler
+instanceKlass  @bci org/gradle/internal/operations/notify/BuildOperationNotificationBridge$2 beforeSettings (Lorg/gradle/api/initialization/Settings;)V 21 <appendix> member <vmtarget> ; # org/gradle/internal/operations/notify/BuildOperationNotificationBridge$2$$Lambda+0x000002bf906269e0
+instanceKlass  @bci org/gradle/initialization/DefaultSettings_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/initialization/DefaultSettings_Decorated$$Lambda+0x000002bf90626588
+instanceKlass  @bci org/gradle/initialization/DefaultToolchainManagement_Decorated $gradleInit ()V 1 <appendix> member <vmtarget> ; # org/gradle/initialization/DefaultToolchainManagement_Decorated$$Lambda+0x000002bf90626360
+instanceKlass org/gradle/initialization/DefaultToolchainManagement
+instanceKlass org/gradle/initialization/DefaultProjectDescriptor
+instanceKlass java/util/stream/Sink$ChainedInt
+instanceKlass java/util/stream/Sink$OfInt
+instanceKlass  @bci java/io/WinNTFileSystem listRoots ()[Ljava/io/File; 38 <appendix> argL0 ; # java/io/WinNTFileSystem$$Lambda+0x000002bf902e4a58
+instanceKlass  @bci java/io/WinNTFileSystem listRoots ()[Ljava/io/File; 28 <appendix> member <vmtarget> ; # java/io/WinNTFileSystem$$Lambda+0x000002bf902e4800
+instanceKlass  @bci java/io/WinNTFileSystem listRoots ()[Ljava/io/File; 17 <appendix> member <vmtarget> ; # java/io/WinNTFileSystem$$Lambda+0x000002bf902e40e0
+instanceKlass java/util/BitSet$1BitSetSpliterator
+instanceKlass org/gradle/initialization/DefaultProjectDescriptorRegistry
+instanceKlass org/gradle/vcs/VcsMappings
+instanceKlass org/gradle/vcs/internal/services/VersionControlServices$VersionControlSettingsServices
+instanceKlass org/gradle/plugin/internal/PluginUseServices$SettingsScopeServices
+instanceKlass org/gradle/internal/service/scopes/SettingsScopeServices
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90629400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90629000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90628c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90628800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90628400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90628000
+instanceKlass org/gradle/initialization/IncludedBuildSpec
+instanceKlass org/gradle/plugin/management/PluginManagementSpec
+instanceKlass org/gradle/vcs/SourceControl
+instanceKlass org/gradle/api/file/BuildLayout
+instanceKlass org/gradle/initialization/ProjectDescriptorRegistry
+instanceKlass org/gradle/initialization/ProjectDescriptorInternal
+instanceKlass org/gradle/api/initialization/ProjectDescriptor
+instanceKlass org/gradle/initialization/SettingsFactory$SettingsServiceRegistryFactory
+instanceKlass org/gradle/internal/service/scopes/ServiceRegistryFactory
+instanceKlass org/gradle/initialization/BuildOperationSettingsProcessor$2$1
+instanceKlass org/gradle/initialization/EvaluateSettingsBuildOperationType$Details
+instanceKlass org/gradle/initialization/BuildOperationSettingsProcessor$2
+instanceKlass  @bci org/gradle/buildinit/plugins/internal/action/InitBuiltInCommand commandLineMatches (Ljava/util/List;)Z 15 <appendix> argL0 ; # org/gradle/buildinit/plugins/internal/action/InitBuiltInCommand$$Lambda+0x000002bf9055e228
+instanceKlass org/gradle/internal/scripts/ScriptResolutionResultReporter
+instanceKlass org/gradle/internal/logging/sink/ProgressLogEventGenerator$1
+instanceKlass org/gradle/configuration/internal/DefaultListenerBuildOperationDecorator$BuildOperationEmittingAction
+instanceKlass org/gradle/internal/code/DefaultUserCodeApplicationContext$CurrentApplication$1
+instanceKlass  @bci org/gradle/invocation/DefaultGradle allprojects (Lorg/gradle/api/Action;)V 5 <appendix> member <vmtarget> ; # org/gradle/invocation/DefaultGradle$$Lambda+0x000002bf90621d38
+instanceKlass org/codehaus/groovy/reflection/AccessPermissionChecker
+instanceKlass  @bci org/codehaus/groovy/reflection/ReflectionUtils makeAccessibleInPrivilegedAction (Ljava/lang/reflect/AccessibleObject;)Ljava/util/Optional; 1 <appendix> member <vmtarget> ; # org/codehaus/groovy/reflection/ReflectionUtils$$Lambda+0x000002bf906216a0
+instanceKlass groovyjarjarasm/asm/Type
+instanceKlass  @bci org/codehaus/groovy/ast/ClassHelper <clinit> ()V 1327 <appendix> argL0 ; # org/codehaus/groovy/ast/ClassHelper$$Lambda+0x000002bf90621250
+instanceKlass groovy/transform/Sealed
+instanceKlass  @bci org/codehaus/groovy/ast/ClassNode <init> (Ljava/lang/String;ILorg/codehaus/groovy/ast/ClassNode;[Lorg/codehaus/groovy/ast/ClassNode;[Lorg/codehaus/groovy/ast/MixinNode;)V 107 <appendix> argL0 ; # org/codehaus/groovy/ast/ClassNode$$Lambda+0x000002bf90620e00
+instanceKlass org/apache/groovy/util/concurrent/ConcurrentReferenceHashMap$KeyReference
+instanceKlass org/codehaus/groovy/ast/ClassNode$MapOfLists
+instanceKlass org/apache/groovy/util/concurrent/ConcurrentReferenceHashMap$HashEntry
+instanceKlass org/codehaus/groovy/ast/ClassHelper$ClassHelperCache
+instanceKlass org/codehaus/groovy/runtime/GeneratedLambda
+instanceKlass org/codehaus/groovy/ast/ClassHelper
+instanceKlass org/codehaus/groovy/classgen/asm/util/TypeUtil
+instanceKlass org/codehaus/groovy/syntax/Types
+instanceKlass org/codehaus/groovy/syntax/CSTNode
+instanceKlass org/codehaus/groovy/ast/expr/MethodCall
+instanceKlass org/codehaus/groovy/ast/tools/GeneralUtils
+instanceKlass org/gradle/api/component/SoftwareComponentContainer
+instanceKlass org/gradle/api/ExtensiblePolymorphicDomainObjectContainer
+instanceKlass org/gradle/api/internal/rules/NamedDomainObjectFactoryRegistry
+instanceKlass org/gradle/api/project/IsolatedProject
+instanceKlass org/gradle/api/NamedDomainObjectFactory
+instanceKlass org/gradle/api/internal/project/ProjectInternal$DetachedResolver
+instanceKlass org/gradle/model/internal/registry/ModelRegistry
+instanceKlass org/gradle/api/internal/project/ProjectIdentity
+instanceKlass org/gradle/normalization/internal/InputNormalizationHandlerInternal
+instanceKlass org/gradle/configuration/project/ProjectConfigurationActionContainer
+instanceKlass org/gradle/api/internal/tasks/TaskContainerInternal
+instanceKlass org/gradle/api/internal/PolymorphicDomainObjectContainerInternal
+instanceKlass org/gradle/internal/model/RuleBasedPluginListener
+instanceKlass org/gradle/api/internal/project/ProjectStateInternal
+instanceKlass org/gradle/normalization/InputNormalizationHandler
+instanceKlass org/gradle/api/ProjectState
+instanceKlass org/gradle/internal/metaobject/DynamicInvokeResult
+instanceKlass  @bci org/gradle/internal/classpath/intercept/CallInterceptorResolver$ClosureCallInterceptorResolver <clinit> ()V 3 <appendix> argL0 ; # org/gradle/internal/classpath/intercept/CallInterceptorResolver$ClosureCallInterceptorResolver$$Lambda+0x000002bf9060d680
+instanceKlass org/gradle/internal/classpath/intercept/CallInterceptorResolver$ClosureCallInterceptorResolver
+instanceKlass  @bci org/gradle/internal/metaobject/BeanDynamicObject$MetaClassAdapter maybeAddCallInterceptionHooksToMetaclass (Ljava/lang/String;)V 14 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf90611400
+instanceKlass  @bci org/codehaus/groovy/reflection/ReflectionUtils getDeclaredMethods (Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/util/List; 3 <appendix> argL0 ; # org/codehaus/groovy/reflection/ReflectionUtils$$Lambda+0x000002bf9060d210
+instanceKlass  @bci groovy/lang/MetaClassImpl invokeMethod (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;ZZ)Ljava/lang/Object; 213 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000002bf90611000
+instanceKlass  @bci groovy/lang/MetaClassImpl invokeMethod (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;ZZ)Ljava/lang/Object; 213 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf90610c00
+instanceKlass  @bci groovy/lang/MetaClassImpl invokeMethod (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;ZZ)Ljava/lang/Object; 213 <appendix> member <vmtarget> ; # groovy/lang/MetaClassImpl$$Lambda+0x000002bf9060cfc8
+instanceKlass  @cpi groovy/lang/MetaClassImpl 1102 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf90610800
+instanceKlass  @bci groovy/lang/MetaClassImpl invokeMethod (Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;ZZ)Ljava/lang/Object; 35 <appendix> member <vmtarget> ; # groovy/lang/MetaClassImpl$$Lambda+0x000002bf9060cda0
+instanceKlass org/apache/groovy/lang/GroovyObjectHelper
+instanceKlass org/codehaus/groovy/runtime/wrappers/Wrapper
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90610400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90610000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060bc00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060b800
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector setGuards (Ljava/lang/Object;)V 587 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector$$Lambda+0x000002bf9060c490
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector setGuards (Ljava/lang/Object;)V 577 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector$$Lambda+0x000002bf9060c250
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector setGuards (Ljava/lang/Object;)V 324 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector$$Lambda+0x000002bf9060c000
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector setGuards (Ljava/lang/Object;)V 299 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/Selector$MethodSelector$$Lambda+0x000002bf905ffc48
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060b400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060b000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060ac00
+instanceKlass java/lang/invoke/MethodHandleImpl$Makers$2
+instanceKlass java/lang/invoke/MethodHandleImpl$Makers$1
+instanceKlass java/lang/invoke/MethodHandleImpl$Makers
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf9060a800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9060a400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf9060a000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90609c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90609800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90609400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90609000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90608c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90608800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90608400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90608000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90607c00
+instanceKlass org/codehaus/groovy/runtime/typehandling/DefaultTypeTransformation
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90607800
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf90607400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90607000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90606c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90606800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90606400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90606000
+instanceKlass org/codehaus/groovy/vmplugin/v8/IndyGuardsFiltersAndSignatures
+instanceKlass groovy/lang/GroovyInterceptable
+instanceKlass org/codehaus/groovy/vmplugin/v8/Selector$1
+instanceKlass org/codehaus/groovy/vmplugin/v8/Selector
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/IndyInterface lambda$fromCache$2 (Lorg/codehaus/groovy/vmplugin/v8/IndyInterface$FallbackSupplier;Lorg/codehaus/groovy/vmplugin/v8/CacheableCallSite;Ljava/lang/Object;)Lorg/codehaus/groovy/vmplugin/v8/MethodHandleWrapper; 9 <appendix> member <vmtarget> ; # org/codehaus/groovy/vmplugin/v8/IndyInterface$$Lambda+0x000002bf905fe588
+instanceKlass org/codehaus/groovy/runtime/memoize/MemoizeCache$ValueProvider
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/IndyInterface fromCache (Ljava/lang/invoke/MutableCallSite;Ljava/lang/Class;Ljava/lang/String;ILjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; 44 <appendix> member <vmtarget> ; # org/codehaus/groovy/vmplugin/v8/IndyInterface$$Lambda+0x000002bf905fe150
+instanceKlass org/codehaus/groovy/vmplugin/v8/IndyInterface$FallbackSupplier
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90605c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90605800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90605400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90605000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90604c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90604800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90604400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90604000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90603c00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90603800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90603400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90603000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90602c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90602800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90602400
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf90602000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90601c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90601800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90601400
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/IndyInterface$CallType <clinit> ()V 87 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/IndyInterface$CallType$$Lambda+0x000002bf905fd598
+instanceKlass  @bci org/codehaus/groovy/vmplugin/v8/IndyInterface <clinit> ()V 274 <appendix> argL0 ; # org/codehaus/groovy/vmplugin/v8/IndyInterface$$Lambda+0x000002bf905fcf38
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90601000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90600c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf90600800
+instanceKlass java/lang/invoke/SwitchPoint
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90600400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf90600000
+instanceKlass org/codehaus/groovy/vmplugin/v8/MethodHandleWrapper
+instanceKlass org/codehaus/groovy/vmplugin/v8/IndyInterface
+instanceKlass  @bci org/gradle/internal/classpath/intercept/DefaultCallSiteDecorator addInterceptor (Lorg/gradle/internal/instrumentation/api/groovybytecode/CallInterceptor;)V 37 <appendix> member <vmtarget> ; # org/gradle/internal/classpath/intercept/DefaultCallSiteDecorator$$Lambda+0x000002bf905fc880
+instanceKlass  @bci org/gradle/internal/classpath/intercept/DefaultCallSiteDecorator <init> (Ljava/util/List;)V 44 <appendix> member <vmtarget> ; # org/gradle/internal/classpath/intercept/DefaultCallSiteDecorator$$Lambda+0x000002bf905fc648
+instanceKlass  @bci org/gradle/internal/classpath/intercept/DefaultCallSiteInterceptorSet getCallInterceptors (Lorg/gradle/internal/instrumentation/api/types/BytecodeInterceptorFilter;)Ljava/util/List; 20 <appendix> member <vmtarget> ; # org/gradle/internal/classpath/intercept/DefaultCallSiteInterceptorSet$$Lambda+0x000002bf905f0d70
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/PropertyAwareCallInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/SignatureAwareCallInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/InterceptScope
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905f0400
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/Invocation
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/AbstractCallInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/FilterableCallInterceptor
+instanceKlass java/lang/ProcessBuilder
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905f0000
+instanceKlass org/gradle/internal/instrumentation/api/groovybytecode/CallInterceptor
+instanceKlass org/gradle/internal/classpath/intercept/DefaultCallSiteDecorator
+instanceKlass org/gradle/internal/classpath/intercept/CallInterceptorResolver
+instanceKlass  @bci org/gradle/internal/classpath/intercept/CallInterceptorRegistry getGroovyCallDecorator (Lorg/gradle/internal/instrumentation/api/types/BytecodeInterceptorFilter;)Lorg/gradle/internal/classpath/intercept/CallSiteDecorator; 5 <appendix> member <vmtarget> ; # org/gradle/internal/classpath/intercept/CallInterceptorRegistry$$Lambda+0x000002bf905ef5a8
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptorFactory$BytecodeUpgradeReportInterceptorFactory
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptor$BytecodeUpgradeReportInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptorFactory$BytecodeUpgradeInterceptorFactory
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptor$BytecodeUpgradeInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptorFactory$InstrumentationInterceptorFactory
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptorFactory
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptor$InstrumentationInterceptor
+instanceKlass org/gradle/internal/instrumentation/api/types/FilterableBytecodeInterceptor
+instanceKlass java/lang/invoke/DirectMethodHandle$1
+instanceKlass  @bci org/gradle/internal/classpath/Instrumented <clinit> ()V 50 <appendix> argL0 ; # org/gradle/internal/classpath/Instrumented$$Lambda+0x000002bf905edb08
+instanceKlass  @bci org/gradle/internal/classpath/Instrumented <clinit> ()V 34 <appendix> argL0 ; # org/gradle/internal/classpath/Instrumented$$Lambda+0x000002bf905ed8e8
+instanceKlass  @bci org/gradle/internal/classpath/MethodHandleUtils lazyKotlinStaticDefaultHandle (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)Lorg/gradle/internal/lazy/Lazy; 7 <appendix> member <vmtarget> ; # org/gradle/internal/classpath/MethodHandleUtils$$Lambda+0x000002bf905ed6c0
+instanceKlass org/gradle/internal/classpath/MethodHandleUtils
+instanceKlass kotlin/io/FilesKt__FilePathComponentsKt
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905eb400
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905eb000
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000002bf905eac00
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905ea800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905ea400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905ea000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905e9c00
+instanceKlass sun/invoke/util/ValueConversions$1
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000002bf905e9800
+instanceKlass  @bci settings_erj6cneoj7fcbsct43pnghjp2 run ()Ljava/lang/Object; 10 <bsm> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000002bf905e9400
+instanceKlass org/gradle/internal/configuration/inputs/AccessTrackingProperties$Listener
+instanceKlass org/codehaus/groovy/runtime/metaclass/ClosureMetaClass$StandardClosureChooser
+instanceKlass org/codehaus/groovy/runtime/metaclass/ClosureMetaClass$MethodChooser
+instanceKlass org/codehaus/groovy/runtime/callsite/BooleanClosureWrapper
+instanceKlass  @bci com/sun/beans/finder/MethodFinder findAccessibleMethod (Ljava/lang/reflect/Method;Ljava/lang/reflect/Type;)Ljava/lang/reflect/Method; 179 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x000002bf905e9000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905e8c00
+instanceKlass  @bci com/sun/beans/finder/MethodFinder findAccessibleMethod (Ljava/lang/reflect/Method;Ljava/lang/reflect/Type;)Ljava/lang/reflect/Method; 179 <appendix> argL3 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x000002bf905e8800
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905e8400
+instanceKlass  @bci com/sun/beans/finder/MethodFinder findAccessibleMethod (Ljava/lang/reflect/Method;Ljava/lang/reflect/Type;)Ljava/lang/reflect/Method; 179 <appendix> argL2 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x000002bf905e8000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905e4c00
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000002bf905e4800
+instanceKlass com/sun/beans/finder/FinderUtils
+instanceKlass com/sun/beans/finder/AbstractFinder
+instanceKlass sun/reflect/generics/reflectiveObjects/GenericArrayTypeImpl
+instanceKlass org/gradle/api/internal/file/copy/CopySpecInternal
+instanceKlass org/gradle/api/file/SyncSpec
+instanceKlass org/gradle/api/internal/file/copy/CopyAction
+instanceKlass org/gradle/api/internal/file/copy/FileCopier
+instanceKlass org/gradle/api/internal/resources/DefaultResourceHandler
+instanceKlass org/gradle/api/resources/TextResource
+instanceKlass org/gradle/api/internal/resources/DefaultTextResourceFactory
+instanceKlass org/gradle/api/internal/resources/DefaultResourceResolver
+instanceKlass org/gradle/api/internal/resources/ResourceResolver
+instanceKlass org/gradle/api/resources/TextResourceFactory
+instanceKlass org/gradle/api/internal/resources/DefaultResourceHandler$Factory$FactoryImpl
+instanceKlass org/gradle/api/internal/file/archive/DefaultDecompressionCoordinator

@@ -1,3 +1,14 @@
+<!-- <resources>
+    <string name="app_name">MVProjectManagement</string>
+</resources> -->
+
+
+
+
+
 <resources>
     <string name="app_name">MVProjectManagement</string>
+    <string name="facebook_app_id">2208484073877952</string>
+    <string name="fb_login_protocol_scheme">fb2208484073877952</string>
+    <string name="facebook_client_token">9abc5813735b38bafd17626cb6f72217</string>
 </resources>

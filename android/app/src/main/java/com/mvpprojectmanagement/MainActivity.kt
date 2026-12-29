@@ -1,4 +1,4 @@
-package com.projectmanagement
+package com.mvpprojectmanagement
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
